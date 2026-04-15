@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Waiter Portal - Midnight Cafe</title>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Design System -->
+    <link rel="stylesheet" href="design-system.css">
+    
+    <style>
+        .waiter-page {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            padding-bottom: var(--space-8);
+        }
+        
+        /* Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        
+        .logout-btn:hover {
+            color: var(--text-primary);
+        }
+        
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .header-title i {
+            color: var(--color-primary);
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            padding: var(--space-5);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: var(--space-1);
+        }
+        
+        .stat-value.active { color: var(--color-warning); }
+        .stat-value.calling { color: var(--color-error); }
+        .stat-value.empty { color: var(--color-success); }
+        
+        .stat-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Section Title */
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4) var(--space-5);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .section-title h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .section-count {
+            background-color: var(--bg-surface);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            min-width: 24px;
+            text-align: center;
+        }
+        
+        /* Tables Grid */
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            padding: 0 var(--space-5);
+            max-width: 480px;
+            margin: 0 auto var(--space-8);
+        }
+        
+        .table-card {
+            aspect-ratio: 1;
+            background-color: var(--bg-surface);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            text-decoration: none;
+            transition: all var(--transition-base);
+            position: relative;
+        }
+        
+        .table-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .table-card:active {
+            transform: scale(0.95);
+        }
+        
+        .table-card.empty {
+            border-color: var(--border-color);
+        }
+        
+        .table-card.empty:hover {
+            border-color: var(--color-success);
+        }
+        
+        .table-card.has-order {
+            border-color: var(--color-warning);
+            background-color: var(--color-warning-subtle);
+        }
+        
+        .table-card.calling {
+            border-color: var(--color-error);
+            background-color: var(--color-error-subtle);
+            animation: pulse 2s infinite;
+        }
+        
+        .table-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .table-status-icon {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .table-card.empty .table-status-icon { color: var(--color-success); }
+        .table-card.has-order .table-status-icon { color: var(--color-warning); }
+        .table-card.calling .table-status-icon { color: var(--color-error); }
+        
+        /* Notifications Section */
+        .notifications-section {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 var(--space-5);
+        }
+        
+        .notifications-list {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+        
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-item:hover {
+            background-color: var(--bg-surface-elevated);
+        }
+        
+        .notification-item.unread {
+            border-left: 3px solid var(--color-primary);
+            padding-left: calc(var(--space-4) - 3px);
+        }
+        
+        .notification-item.calling {
+            border-left-color: var(--color-error);
+        }
+        
+        .notification-item.ready {
+            border-left-color: var(--color-success);
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-surface-elevated);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .notification-icon i {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .notification-item.calling .notification-icon {
+            background-color: var(--color-error-subtle);
+        }
+        
+        .notification-item.calling .notification-icon i {
+            color: var(--color-error);
+        }
+        
+        .notification-item.ready .notification-icon {
+            background-color: var(--color-success-subtle);
+        }
+        
+        .notification-item.ready .notification-icon i {
+            color: var(--color-success);
+        }
+        
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .notification-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .notification-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .notification-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .notification-arrow {
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        
+        .empty-notifications {
+            padding: var(--space-8);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="waiter-page">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="staff-login.html" class="logout-btn">
+                <i data-lucide="log-out" style="width: 18px; height: 18px;"></i>
+                Logout
+            </a>
+            <div class="header-title">
+                <i data-lucide="bell" style="width: 20px; height: 20px;"></i>
+                Waiter
+            </div>
+            <div style="width: 60px;"></div>
+        </header>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value active" id="activeCount">0</div>
+                <div class="stat-label">Active</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value calling" id="callingCount">0</div>
+                <div class="stat-label">Calling</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value empty" id="emptyCount">6</div>
+                <div class="stat-label">Empty</div>
+            </div>
+        </div>
+        
+        <!-- Tables Section -->
+        <div class="section-title">
+            <h2>Tables</h2>
+            <span class="section-count">6</span>
+        </div>
+        
+        <!-- Tables Grid -->
+        <div class="tables-grid">
+            <a href="table1.html" class="table-card empty" id="table-1">
+                <span class="table-number">1</span>
+                <i data-lucide="check" class="table-status-icon"></i>
+            </a>
+            <a href="table2.html" class="table-card empty" id="table-2">
+                <span class="table-number">2</span>
+                <i data-lucide="check" class="table-status-icon"></i>
+            </a>
+            <a href="table3.html" class="table-card empty" id="table-3">
+                <span class="table-number">3</span>
+                <i data-lucide="check" class="table-status-icon"></i>
+            </a>
+            <a href="table4.html" class="table-card empty" id="table-4">
+                <span class="table-number">4</span>
+                <i data-lucide="check" class="table-status-icon"></i>
+            </a>
+            <a href="table5.html" class="table-card empty" id="table-5">
+                <span class="table-number">5</span>
+                <i data-lucide="check" class="table-status-icon"></i>
+            </a>
+            <a href="table6.html" class="table-card empty" id="table-6">
+                <span class="table-number">6</span>
+                <i data-lucide="check" class="table-status-icon"></i>
+            </a>
+        </div>
+        
+        <!-- Notifications Section -->
+        <div class="section-title">
+            <h2>Notifications</h2>
+            <span class="section-count" id="notifCount">0</span>
+        </div>
+        
+        <div class="notifications-section">
+            <div class="notifications-list" id="notificationsList">
+                <div class="empty-notifications">No new notifications</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-database-compat.js"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAopdBP1iK8oo9Cf3kOlGExQdf-vKJIGXI",
+            authDomain: "cafe-cdb7c.firebaseapp.com",
+            databaseURL: "https://cafe-cdb7c-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cafe-cdb7c",
+            storageBucket: "cafe-cdb7c.firebasestorage.app",
+            messagingSenderId: "841540384612",
+            appId: "1:841540384612:web:e74574ea439c3796886c71"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        
+        // Listen to all tables and update status
+        function updateTableStatus() {
+            let active = 0, empty = 0;
+            
+            for (let i = 1; i <= 6; i++) {
+                const tableRef = db.ref('tables/table' + i);
+                tableRef.on('value', (snapshot) => {
+                    const data = snapshot.val();
+                    const tableCard = document.getElementById('table-' + i);
+                    
+                    // Reset classes
+                    tableCard.className = 'table-card';
+                    
+                    if (data && data.items && data.items.length > 0) {
+                        tableCard.classList.add('has-order');
+                        tableCard.querySelector('[data-lucide]').setAttribute('data-lucide', 'utensils');
+                        active++;
+                    } else {
+                        tableCard.classList.add('empty');
+                        tableCard.querySelector('[data-lucide]').setAttribute('data-lucide', 'check');
+                        empty++;
+                    }
+                    
+                    // Re-render icons
+                    lucide.createIcons();
+                    
+                    // Update stats
+                    document.getElementById('activeCount').textContent = active;
+                    document.getElementById('emptyCount').textContent = empty;
+                });
+            }
+        }
+        
+        // Update calling count from waiter calls
+        function updateCallingCount() {
+            const callsRef = db.ref('waiterCalls');
+            callsRef.on('value', (snapshot) => {
+                const calls = snapshot.val();
+                let callingCount = 0;
+                
+                if (calls) {
+                    Object.values(calls).forEach(call => {
+                        if (!call.handled && call.status === 'active') {
+                            callingCount++;
+                        }
+                    });
+                }
+                
+                document.getElementById('callingCount').textContent = callingCount;
+                
+                // Vibrate phone if there are active calls
+                if (callingCount > 0 && navigator.vibrate) {
+                    navigator.vibrate([200, 100, 200, 100, 200]);
+                }
+            });
+        }
+        
+        // Listen for notifications
+        function listenForNotifications() {
+            const notifRef = db.ref('notifications');
+            notifRef.on('value', (snapshot) => {
+                updateNotificationsDisplay();
+            });
+        }
+        
+        // Listen for waiter calls
+        function listenForWaiterCalls() {
+            const callsRef = db.ref('waiterCalls');
+            callsRef.on('value', (snapshot) => {
+                updateNotificationsDisplay();
+            });
+        }
+        
+        // Update notifications display (combines notifications and waiter calls)
+        function updateNotificationsDisplay() {
+            const notifList = document.getElementById('notificationsList');
+            const notifCount = document.getElementById('notifCount');
+            
+            // Get both notifications and waiter calls
+            Promise.all([
+                db.ref('notifications').once('value'),
+                db.ref('waiterCalls').once('value')
+            ]).then(([notifSnap, callsSnap]) => {
+                const notifications = notifSnap.val() || {};
+                const calls = callsSnap.val() || {};
+                
+                let allNotifs = [];
+                
+                // Add notifications
+                Object.entries(notifications).forEach(([id, notif]) => {
+                    allNotifs.push({ id, ...notif, source: 'notifications' });
+                });
+                
+                // Add waiter calls
+                Object.entries(calls).forEach(([id, call]) => {
+                    allNotifs.push({ 
+                        id, 
+                        ...call, 
+                        source: 'waiterCalls',
+                        type: 'call',
+                        message: `Table ${call.tableNumber}: ${call.request || 'Customer needs assistance'}`,
+                        read: call.handled || false
+                    });
+                });
+                
+                if (allNotifs.length === 0) {
+                    notifList.innerHTML = '<div class="empty-notifications">No new notifications</div>';
+                    notifCount.textContent = '0';
+                    return;
+                }
+                
+                // Sort by timestamp (newest first)
+                allNotifs.sort((a, b) => b.timestamp - a.timestamp);
+                
+                let html = '';
+                let count = 0;
+                
+                allNotifs.forEach((notif) => {
+                    if (!notif.read) count++;
+                    const time = new Date(notif.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    const isCall = notif.type === 'call';
+                    
+                    html += `
+                        <div class="notification-item ${notif.read ? '' : 'unread'} ${isCall ? 'calling' : 'ready'}" onclick="markRead('${notif.id}', '${notif.source}')">
+                            <div class="notification-icon">
+                                <i data-lucide="${isCall ? 'bell' : 'check-circle'}"></i>
+                            </div>
+                            <div class="notification-content">
+                                <div class="notification-title">${notif.message || 'Notification'}</div>
+                                <div class="notification-time">${time}</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="notification-arrow" style="width: 16px; height: 16px;"></i>
+                        </div>
+                    `;
+                });
+                
+                notifList.innerHTML = html;
+                notifCount.textContent = count;
+                lucide.createIcons();
+                
+                // Play sound and vibrate if there are new unread calls
+                if (count > 0) {
+                    playNotificationSound();
+                    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+                }
+            });
+        }
+        
+        // Play notification sound
+        function playNotificationSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                
+                const ctx = new AudioContext();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.frequency.value = 800;
+                gain.gain.value = 0.3;
+                
+                osc.start();
+                osc.stop(ctx.currentTime + 0.1);
+                
+                // Second beep
+                setTimeout(() => {
+                    const osc2 = ctx.createOscillator();
+                    const gain2 = ctx.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(ctx.destination);
+                    osc2.frequency.value = 1000;
+                    gain2.gain.value = 0.3;
+                    osc2.start();
+                    osc2.stop(ctx.currentTime + 0.1);
+                }, 150);
+            } catch (e) {
+                console.error('Sound play failed:', e);
+            }
+        }
+        
+        // Mark notification as read
+        function markRead(notifId, source) {
+            if (source === 'waiterCalls') {
+                const callRef = db.ref('waiterCalls/' + notifId);
+                callRef.update({ handled: true, status: 'resolved' });
+            } else {
+                const notifRef = db.ref('notifications/' + notifId);
+                notifRef.update({ read: true });
+            }
+        }
+        
+        // Auto-remove waiter calls after 20 seconds
+        function autoRemoveWaiterCalls() {
+            const callsRef = db.ref('waiterCalls');
+            const twentySecondsAgo = Date.now() - (20 * 1000);
+            
+            callsRef.once('value', (snapshot) => {
+                const calls = snapshot.val();
+                if (!calls) return;
+                
+                Object.entries(calls).forEach(([id, call]) => {
+                    // Remove if older than 20 seconds
+                    if (call.timestamp && call.timestamp < twentySecondsAgo) {
+                        db.ref('waiterCalls/' + id).remove();
+                        console.log('🗑️ Auto-removed old call:', id);
+                    }
+                });
+            });
+        }
+        
+        // Run auto-remove every 2 seconds for more precise timing
+        setInterval(autoRemoveWaiterCalls, 2000);
+        
+        // Initialize
+        updateTableStatus();
+        updateCallingCount();
+        listenForNotifications();
+        listenForWaiterCalls();
+    </script>
+</body>
+</html>

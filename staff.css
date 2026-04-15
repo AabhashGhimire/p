@@ -1,0 +1,198 @@
+/* Staff Portal Specific Styles - Mobile First */
+
+/* Override body overflow for this page */
+body {
+    overflow: auto !important;
+}
+
+/* Content Layout */
+.staff-content {
+    padding-top: 70px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 30px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.staff-logo {
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+}
+
+.staff-logo .restaurant-name {
+    font-size: 1.8rem;
+}
+
+.staff-logo .tagline {
+    font-size: 0.9rem;
+}
+
+/* Back Button - Fixed Position */
+.back-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transform: translateX(-3px);
+}
+
+.back-btn span {
+    font-size: 1.1rem;
+}
+
+/* Staff Options Buttons */
+.staff-options {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    flex: 1;
+    justify-content: center;
+}
+
+.staff-options .animated-btn {
+    flex-direction: row;
+    width: 100%;
+    min-width: unset;
+    padding: 1.2rem 1.5rem;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 1rem;
+    border-radius: 16px;
+    text-decoration: none;
+}
+
+.staff-options .btn-icon {
+    font-size: 2.2rem;
+    min-width: 50px;
+    text-align: center;
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.staff-options .btn-text {
+    font-size: 1.3rem;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+.btn-description {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    line-height: 1.3;
+}
+
+.staff-options .animated-btn:hover .btn-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* Cook Button - Orange/Red */
+.cook-btn {
+    border-color: rgba(255, 100, 50, 0.3);
+}
+
+.cook-btn:hover {
+    box-shadow: 0 15px 30px rgba(255, 100, 50, 0.4),
+                0 0 40px rgba(255, 100, 50, 0.2);
+}
+
+.cook-btn .btn-glow {
+    background: radial-gradient(circle, rgba(255, 100, 50, 0.6) 0%, transparent 70%);
+}
+
+/* Waiter Button - Blue */
+.waiter-btn {
+    border-color: rgba(50, 150, 255, 0.3);
+}
+
+.waiter-btn:hover {
+    box-shadow: 0 15px 30px rgba(50, 150, 255, 0.4),
+                0 0 40px rgba(50, 150, 255, 0.2);
+}
+
+.waiter-btn .btn-glow {
+    background: radial-gradient(circle, rgba(50, 150, 255, 0.6) 0%, transparent 70%);
+}
+
+/* Tablet Styles */
+@media (min-width: 768px) {
+    .staff-content {
+        padding-top: 100px;
+    }
+    
+    .back-btn {
+        top: 20px;
+        left: 20px;
+        padding: 12px 22px;
+        font-size: 1rem;
+    }
+    
+    .staff-logo .restaurant-name {
+        font-size: 2.2rem;
+    }
+    
+    .staff-options {
+        gap: 1.5rem;
+        max-width: 450px;
+    }
+    
+    .staff-options .animated-btn {
+        padding: 1.5rem 2rem;
+    }
+    
+    .staff-options .btn-icon {
+        font-size: 2.8rem;
+        min-width: 60px;
+    }
+    
+    .staff-options .btn-text {
+        font-size: 1.5rem;
+    }
+    
+    .btn-description {
+        font-size: 0.95rem;
+    }
+}
+
+/* Desktop Styles */
+@media (min-width: 1024px) {
+    .staff-options {
+        max-width: 500px;
+    }
+    
+    .staff-options .animated-btn {
+        padding: 1.8rem 2.5rem;
+    }
+}

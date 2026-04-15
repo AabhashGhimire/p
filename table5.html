@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Table 5 - Order Management</title>
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+            padding: var(--space-4);
+        }
+        
+        .table-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+        }
+        
+        .back-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .back-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transform: translateX(-2px);
+        }
+        
+        .table-info {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .table-label {
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: block;
+            margin-bottom: var(--space-1);
+        }
+        
+        .table-number-large {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+        
+        .order-status {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-1);
+            padding: var(--space-1) var(--space-3);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            margin-top: var(--space-2);
+        }
+        
+        .order-status.draft {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+        
+        .order-status.sent {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--color-primary);
+        }
+        
+        .section-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            padding: var(--space-5);
+            margin-bottom: var(--space-4);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        
+        .section-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .item-count {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+        
+        .empty-order {
+            text-align: center;
+            padding: var(--space-10) var(--space-4);
+            color: var(--text-tertiary);
+        }
+        
+        .empty-order i {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--space-4);
+            opacity: 0.5;
+        }
+        
+        .empty-order p {
+            font-size: var(--text-base);
+            margin-bottom: var(--space-1);
+        }
+        
+        .empty-hint {
+            font-size: var(--text-sm);
+            opacity: 0.7;
+        }
+        
+        .order-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-4);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .item-details {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+        
+        .item-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .item-calc {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+        
+        .item-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .item-total {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        .remove-item-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            color: var(--color-error);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .remove-item-btn:hover {
+            background: var(--color-error);
+            color: white;
+        }
+        
+        .remove-item-btn i {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .order-total-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-4);
+            margin-top: var(--space-4);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .total-label {
+            font-size: var(--text-base);
+            color: var(--text-secondary);
+        }
+        
+        .total-amount {
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        .input-label {
+            display: block;
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-2);
+        }
+        
+        /* Custom Dropdown Styles */
+        .custom-dropdown {
+            position: relative;
+            width: 100%;
+        }
+        
+        .dropdown-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) var(--space-4);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .dropdown-trigger:hover {
+            border-color: var(--color-primary);
+        }
+        
+        .dropdown-trigger.active {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .dropdown-menu.show {
+            display: block;
+        }
+        
+        .dropdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) var(--space-4);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--color-primary);
+        }
+        
+        .dropdown-item:hover .item-name,
+        .dropdown-item:hover .item-price {
+            color: white;
+        }
+        
+        .dropdown-item .item-name {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .dropdown-item .item-price {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: var(--text-sm);
+        }
+        
+        .dropdown-category {
+            padding: var(--space-2) var(--space-4);
+            background: var(--bg-tertiary);
+            color: var(--color-primary);
+            font-size: var(--text-xs);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            width: fit-content;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: var(--text-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .qty-btn:hover {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        .qty-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+            font-weight: 600;
+        }
+        
+        .qty-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+        
+        .price-preview {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--space-3) var(--space-4);
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: var(--radius-lg);
+            margin-top: var(--space-4);
+        }
+        
+        .price-calc {
+            color: var(--text-secondary);
+        }
+        
+        .price-total {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+        
+        .btn-full {
+            width: 100%;
+            margin-top: var(--space-4);
+        }
+        
+        .action-grid {
+            display: grid;
+            gap: var(--space-3);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            z-index: 100;
+        }
+        
+        .modal-content {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            padding: var(--space-6);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-full);
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--color-warning);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+        }
+        
+        .modal-icon i {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .modal-title {
+            font-size: var(--text-xl);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .modal-text {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-6);
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: var(--space-3);
+        }
+        
+        .modal-actions .btn {
+            flex: 1;
+        }
+        
+        .bill-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            z-index: 100;
+        }
+        
+        .bill-receipt {
+            background: white;
+            color: #1e293b;
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            max-width: 400px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .receipt-header {
+            text-align: center;
+            padding-bottom: var(--space-4);
+            border-bottom: 2px dashed #059669;
+            margin-bottom: var(--space-4);
+        }
+        
+        .receipt-header h2 {
+            color: #059669;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: var(--space-1);
+            letter-spacing: 1px;
+        }
+        
+        .receipt-address {
+            color: #374151;
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-3);
+        }
+        
+        .receipt-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
+            padding: var(--space-3);
+            background: #f9fafb;
+            border-radius: var(--radius-md);
+        }
+        
+        .receipt-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+        
+        .receipt-meta-label {
+            font-size: var(--text-xs);
+            color: #6b7280;
+            font-weight: 500;
+        }
+        
+        .receipt-meta-value {
+            font-size: var(--text-sm);
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        .receipt-table-section {
+            margin-bottom: var(--space-4);
+        }
+        
+        .receipt-table-header {
+            display: grid;
+            grid-template-columns: 40px 1fr 60px 70px 70px;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            background: #059669;
+            color: white;
+            font-weight: 600;
+            font-size: var(--text-sm);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+        
+        .receipt-table-row {
+            display: grid;
+            grid-template-columns: 40px 1fr 60px 70px 70px;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            border-bottom: 1px solid #e5e7eb;
+            font-size: var(--text-sm);
+        }
+        
+        .receipt-table-row:last-child {
+            border-bottom: none;
+        }
+        
+        .receipt-table-row:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .receipt-totals {
+            margin-top: var(--space-4);
+            padding-top: var(--space-4);
+            border-top: 2px dashed #059669;
+        }
+        
+        .receipt-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-2) 0;
+            font-size: var(--text-sm);
+        }
+        
+        .receipt-total-row.grand-total {
+            background: #059669;
+            color: white;
+            padding: var(--space-3) var(--space-4);
+            border-radius: var(--radius-md);
+            margin-top: var(--space-2);
+            font-size: var(--text-base);
+            font-weight: 700;
+        }
+        
+        .receipt-footer {
+            margin-top: var(--space-6);
+            padding-top: var(--space-4);
+            border-top: 2px dashed #059669;
+        }
+        
+        .receipt-payment {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            margin-bottom: var(--space-3);
+            font-size: var(--text-sm);
+        }
+        
+        .receipt-payment-options {
+            display: flex;
+            gap: var(--space-4);
+        }
+        
+        .receipt-served {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
+            font-size: var(--text-sm);
+        }
+        
+        .receipt-thankyou {
+            text-align: center;
+            color: #059669;
+            font-size: var(--text-lg);
+            font-weight: 600;
+            margin-top: var(--space-4);
+        }
+        
+        .receipt-name {
+            flex: 1;
+            color: #1e293b;
+        }
+        
+        .receipt-qty {
+            color: #64748b;
+            margin: 0 var(--space-3);
+        }
+        
+        .receipt-price {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        
+        .receipt-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: var(--space-4);
+            border-top: 2px solid #e2e8f0;
+            font-size: var(--text-lg);
+            font-weight: 700;
+            color: #0f172a;
+        }
+        
+        .receipt-actions {
+            display: flex;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
+        }
+        
+        .receipt-actions .btn {
+            flex: 1;
+        }
+        
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .bill-receipt, .bill-receipt * {
+                visibility: visible;
+            }
+            .bill-receipt {
+                position: absolute;
+                left: 50%;
+                top: 0;
+                transform: translateX(-50%);
+            }
+            .receipt-actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="table-header">
+            <button class="back-btn" onclick="location.href='waiter.html'">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <div class="table-info">
+                <span class="table-label">Table</span>
+                <span class="table-number-large" id="tableNumberDisplay">1</span>
+                <span class="order-status draft" id="orderStatus">Draft</span>
+            </div>
+            <div style="width: 44px;"></div>
+        </div>
+        
+        <!-- Current Order Section -->
+        <div class="section-card">
+            <div class="section-header">
+                <h2 class="section-title">Current Order</h2>
+                <span class="item-count" id="itemCount">0 items</span>
+            </div>
+            <div id="orderItemsContainer">
+                <div class="empty-order">
+                    <i data-lucide="clipboard-list"></i>
+                    <p>No items added yet</p>
+                    <p class="empty-hint">Select an item below to start</p>
+                </div>
+            </div>
+            <div class="order-total-bar">
+                <span class="total-label">Total</span>
+                <span class="total-amount" id="totalAmount">Rs. 0</span>
+            </div>
+        </div>
+        
+        <!-- Add Item Section -->
+        <div class="section-card">
+            <h2 class="section-title" style="margin-bottom: var(--space-4);">Add Item</h2>
+            
+            <label class="input-label">Select Item</label>
+            <!-- Custom Dropdown -->
+            <div class="custom-dropdown" id="customDropdown">
+                <div class="dropdown-trigger" onclick="toggleDropdown()">
+                    <span id="dropdownSelected">Choose an item...</span>
+                    <i data-lucide="chevron-down" style="width: 20px; height: 20px;"></i>
+                </div>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <!-- BEER -->
+                    <div class="dropdown-category">BEER</div>
+                    <div class="dropdown-item" data-value="Gorkha Strong Small" data-price="230" onclick="selectItem(this)"><span class="item-name">Gorkha Strong Small</span><span class="item-price">Rs. 230</span></div>
+                    <div class="dropdown-item" data-value="Gorkha Strong" data-price="400" onclick="selectItem(this)"><span class="item-name">Gorkha Strong</span><span class="item-price">Rs. 400</span></div>
+                    <div class="dropdown-item" data-value="Gorkha Strong Pre" data-price="550" onclick="selectItem(this)"><span class="item-name">Gorkha Strong Pre</span><span class="item-price">Rs. 550</span></div>
+                    <div class="dropdown-item" data-value="Tuborg" data-price="550" onclick="selectItem(this)"><span class="item-name">Tuborg</span><span class="item-price">Rs. 550</span></div>
+                    <div class="dropdown-item" data-value="Barahsinghe" data-price="550" onclick="selectItem(this)"><span class="item-name">Barahsinghe</span><span class="item-price">Rs. 550</span></div>
+                    <div class="dropdown-item" data-value="Carlsberg" data-price="600" onclick="selectItem(this)"><span class="item-name">Carlsberg</span><span class="item-price">Rs. 600</span></div>
+                    <div class="dropdown-item" data-value="Apple Cider" data-price="240" onclick="selectItem(this)"><span class="item-name">Apple Cider</span><span class="item-price">Rs. 240</span></div>
+
+                    <!-- HARD DRINKS -->
+                    <div class="dropdown-category">HARD DRINKS</div>
+                    <div class="dropdown-item" data-value="Old Durbar (Black)" data-price="555" onclick="selectItem(this)"><span class="item-name">Old Durbar (Black)</span><span class="item-price">Rs. 555</span></div>
+                    <div class="dropdown-item" data-value="Old Durbar (Yellow)" data-price="500" onclick="selectItem(this)"><span class="item-name">Old Durbar (Yellow)</span><span class="item-price">Rs. 500</span></div>
+                    <div class="dropdown-item" data-value="8848" data-price="350" onclick="selectItem(this)"><span class="item-name">8848</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Vodka Ruslan" data-price="350" onclick="selectItem(this)"><span class="item-name">Vodka Ruslan</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Golden Oak" data-price="200" onclick="selectItem(this)"><span class="item-name">Golden Oak</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Red Signature" data-price="350" onclick="selectItem(this)"><span class="item-name">Red Signature</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Green Signature" data-price="350" onclick="selectItem(this)"><span class="item-name">Green Signature</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Khukuri Rum" data-price="375" onclick="selectItem(this)"><span class="item-name">Khukuri Rum</span><span class="item-price">Rs. 375</span></div>
+                    <div class="dropdown-item" data-value="Highlanders" data-price="200" onclick="selectItem(this)"><span class="item-name">Highlanders</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Gorkha Guns" data-price="550" onclick="selectItem(this)"><span class="item-name">Gorkha Guns</span><span class="item-price">Rs. 550</span></div>
+
+                    <!-- NOODLES -->
+                    <div class="dropdown-category">NOODLES</div>
+                    <div class="dropdown-item" data-value="Veg Chowmein" data-price="110" onclick="selectItem(this)"><span class="item-name">Veg Chowmein</span><span class="item-price">Rs. 110</span></div>
+                    <div class="dropdown-item" data-value="Buff Chowmein" data-price="160" onclick="selectItem(this)"><span class="item-name">Buff Chowmein</span><span class="item-price">Rs. 160</span></div>
+                    <div class="dropdown-item" data-value="Chicken Chowmein" data-price="180" onclick="selectItem(this)"><span class="item-name">Chicken Chowmein</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Egg Chowmein" data-price="140" onclick="selectItem(this)"><span class="item-name">Egg Chowmein</span><span class="item-price">Rs. 140</span></div>
+                    <div class="dropdown-item" data-value="Mix Chowmein" data-price="200" onclick="selectItem(this)"><span class="item-name">Mix Chowmein</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Hakka Noodles" data-price="200" onclick="selectItem(this)"><span class="item-name">Hakka Noodles</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Keema Noodles" data-price="180" onclick="selectItem(this)"><span class="item-name">Keema Noodles</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Schezwan Noodles" data-price="180" onclick="selectItem(this)"><span class="item-name">Schezwan Noodles</span><span class="item-price">Rs. 180</span></div>
+
+                    <!-- KHAJA SETS -->
+                    <div class="dropdown-category">KHAJA SETS</div>
+                    <div class="dropdown-item" data-value="Chicken Khaja Set" data-price="280" onclick="selectItem(this)"><span class="item-name">Chicken Khaja Set</span><span class="item-price">Rs. 280</span></div>
+                    <div class="dropdown-item" data-value="Buff Khaja Set" data-price="250" onclick="selectItem(this)"><span class="item-name">Buff Khaja Set</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Mix Khaja Set" data-price="300" onclick="selectItem(this)"><span class="item-name">Mix Khaja Set</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Veg Khaja Set" data-price="200" onclick="selectItem(this)"><span class="item-name">Veg Khaja Set</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Mutton Khaja Set" data-price="350" onclick="selectItem(this)"><span class="item-name">Mutton Khaja Set</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Bhutan Khaja Set" data-price="250" onclick="selectItem(this)"><span class="item-name">Bhutan Khaja Set</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Pork Khaja Set" data-price="300" onclick="selectItem(this)"><span class="item-name">Pork Khaja Set</span><span class="item-price">Rs. 300</span></div>
+
+                    <!-- SEKUWA -->
+                    <div class="dropdown-category">SEKUWA</div>
+                    <div class="dropdown-item" data-value="Chicken Sekuwa" data-price="200" onclick="selectItem(this)"><span class="item-name">Chicken Sekuwa</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Buff Sekuwa" data-price="180" onclick="selectItem(this)"><span class="item-name">Buff Sekuwa</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Mutton Sekuwa" data-price="350" onclick="selectItem(this)"><span class="item-name">Mutton Sekuwa</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Pork Sekuwa" data-price="220" onclick="selectItem(this)"><span class="item-name">Pork Sekuwa</span><span class="item-price">Rs. 220</span></div>
+                    <div class="dropdown-item" data-value="Wings Poleko" data-price="280" onclick="selectItem(this)"><span class="item-name">Wings Poleko</span><span class="item-price">Rs. 280</span></div>
+                    <div class="dropdown-item" data-value="Domistic Poleko" data-price="300" onclick="selectItem(this)"><span class="item-name">Domistic Poleko</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Lasun Poleko" data-price="100" onclick="selectItem(this)"><span class="item-name">Lasun Poleko</span><span class="item-price">Rs. 100</span></div>
+
+                    <!-- VEG ITEMS -->
+                    <div class="dropdown-category">VEG ITEMS</div>
+                    <div class="dropdown-item" data-value="French Fry" data-price="120" onclick="selectItem(this)"><span class="item-name">French Fry</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Aalu Sadako" data-price="120" onclick="selectItem(this)"><span class="item-name">Aalu Sadako</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Aalu Jira" data-price="120" onclick="selectItem(this)"><span class="item-name">Aalu Jira</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Mustan Aalu" data-price="150" onclick="selectItem(this)"><span class="item-name">Mustan Aalu</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Bhatmas Sadako" data-price="120" onclick="selectItem(this)"><span class="item-name">Bhatmas Sadako</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Peanuts Sadako" data-price="130" onclick="selectItem(this)"><span class="item-name">Peanuts Sadako</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Wai-Wai Sadako" data-price="100" onclick="selectItem(this)"><span class="item-name">Wai-Wai Sadako</span><span class="item-price">Rs. 100</span></div>
+                    <div class="dropdown-item" data-value="Paneer Sadako" data-price="200" onclick="selectItem(this)"><span class="item-name">Paneer Sadako</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Soyabean Choila" data-price="200" onclick="selectItem(this)"><span class="item-name">Soyabean Choila</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Paneer Chilli" data-price="250" onclick="selectItem(this)"><span class="item-name">Paneer Chilli</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Mushroom Chilli" data-price="250" onclick="selectItem(this)"><span class="item-name">Mushroom Chilli</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Veg Pakauda" data-price="150" onclick="selectItem(this)"><span class="item-name">Veg Pakauda</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Mushroom Pakauda" data-price="200" onclick="selectItem(this)"><span class="item-name">Mushroom Pakauda</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Gedagudi Sadako" data-price="180" onclick="selectItem(this)"><span class="item-name">Gedagudi Sadako</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Mixed Veg Saute" data-price="200" onclick="selectItem(this)"><span class="item-name">Mixed Veg Saute</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Sweet Corn Sadako" data-price="150" onclick="selectItem(this)"><span class="item-name">Sweet Corn Sadako</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="French Fry Chilli" data-price="200" onclick="selectItem(this)"><span class="item-name">French Fry Chilli</span><span class="item-price">Rs. 200</span></div>
+
+                    <!-- KATTI ROLL -->
+                    <div class="dropdown-category">KATTI ROLL</div>
+                    <div class="dropdown-item" data-value="Chicken Katti Roll" data-price="170" onclick="selectItem(this)"><span class="item-name">Chicken Katti Roll</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Veg Katti Roll" data-price="130" onclick="selectItem(this)"><span class="item-name">Veg Katti Roll</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Paneer Katti Roll" data-price="170" onclick="selectItem(this)"><span class="item-name">Paneer Katti Roll</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Egg Katti Roll" data-price="150" onclick="selectItem(this)"><span class="item-name">Egg Katti Roll</span><span class="item-price">Rs. 150</span></div>
+
+                    <!-- BURGER -->
+                    <div class="dropdown-category">BURGER</div>
+                    <div class="dropdown-item" data-value="Chicken Burger" data-price="200" onclick="selectItem(this)"><span class="item-name">Chicken Burger</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Veg Burger" data-price="150" onclick="selectItem(this)"><span class="item-name">Veg Burger</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Cheese Burger" data-price="220" onclick="selectItem(this)"><span class="item-name">Cheese Burger</span><span class="item-price">Rs. 220</span></div>
+
+                    <!-- PIZZA -->
+                    <div class="dropdown-category">PIZZA</div>
+                    <div class="dropdown-item" data-value="Cheese Pizza" data-price="300" onclick="selectItem(this)"><span class="item-name">Cheese Pizza</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Chicken Pizza" data-price="350" onclick="selectItem(this)"><span class="item-name">Chicken Pizza</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Mixed Pizza" data-price="400" onclick="selectItem(this)"><span class="item-name">Mixed Pizza</span><span class="item-price">Rs. 400</span></div>
+                    <div class="dropdown-item" data-value="Veg Pizza" data-price="250" onclick="selectItem(this)"><span class="item-name">Veg Pizza</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Paneer Pizza" data-price="300" onclick="selectItem(this)"><span class="item-name">Paneer Pizza</span><span class="item-price">Rs. 300</span></div>
+
+                    <!-- SANDWICH -->
+                    <div class="dropdown-category">SANDWICH</div>
+                    <div class="dropdown-item" data-value="Veg Sandwich" data-price="170" onclick="selectItem(this)"><span class="item-name">Veg Sandwich</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Chicken Sandwich" data-price="220" onclick="selectItem(this)"><span class="item-name">Chicken Sandwich</span><span class="item-price">Rs. 220</span></div>
+                    <div class="dropdown-item" data-value="Paneer Sandwich" data-price="220" onclick="selectItem(this)"><span class="item-name">Paneer Sandwich</span><span class="item-price">Rs. 220</span></div>
+                    <div class="dropdown-item" data-value="Egg Sandwich" data-price="190" onclick="selectItem(this)"><span class="item-name">Egg Sandwich</span><span class="item-price">Rs. 190</span></div>
+                    <div class="dropdown-item" data-value="Mixed Sandwich" data-price="250" onclick="selectItem(this)"><span class="item-name">Mixed Sandwich</span><span class="item-price">Rs. 250</span></div>
+
+                    <!-- FRIED RICE -->
+                    <div class="dropdown-category">FRIED RICE</div>
+                    <div class="dropdown-item" data-value="Veg Fried Rice" data-price="150" onclick="selectItem(this)"><span class="item-name">Veg Fried Rice</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Buff Fried Rice" data-price="190" onclick="selectItem(this)"><span class="item-name">Buff Fried Rice</span><span class="item-price">Rs. 190</span></div>
+                    <div class="dropdown-item" data-value="Chicken Fried Rice" data-price="210" onclick="selectItem(this)"><span class="item-name">Chicken Fried Rice</span><span class="item-price">Rs. 210</span></div>
+                    <div class="dropdown-item" data-value="Mixed Fried Rice" data-price="250" onclick="selectItem(this)"><span class="item-name">Mixed Fried Rice</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Egg Fried Rice" data-price="170" onclick="selectItem(this)"><span class="item-name">Egg Fried Rice</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Mushroom Fried Rice" data-price="220" onclick="selectItem(this)"><span class="item-name">Mushroom Fried Rice</span><span class="item-price">Rs. 220</span></div>
+                    <div class="dropdown-item" data-value="Jira Fried Rice" data-price="150" onclick="selectItem(this)"><span class="item-name">Jira Fried Rice</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Season Fried Rice" data-price="280" onclick="selectItem(this)"><span class="item-name">Season Fried Rice</span><span class="item-price">Rs. 280</span></div>
+
+                    <!-- THUKPA -->
+                    <div class="dropdown-category">THUKPA</div>
+                    <div class="dropdown-item" data-value="Veg Thukpa" data-price="150" onclick="selectItem(this)"><span class="item-name">Veg Thukpa</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Egg Thukpa" data-price="180" onclick="selectItem(this)"><span class="item-name">Egg Thukpa</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Buff Thukpa" data-price="190" onclick="selectItem(this)"><span class="item-name">Buff Thukpa</span><span class="item-price">Rs. 190</span></div>
+                    <div class="dropdown-item" data-value="Chicken Thukpa" data-price="200" onclick="selectItem(this)"><span class="item-name">Chicken Thukpa</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Mixed Thukpa" data-price="250" onclick="selectItem(this)"><span class="item-name">Mixed Thukpa</span><span class="item-price">Rs. 250</span></div>
+
+                    <!-- CHOPSUEY -->
+                    <div class="dropdown-category">CHOPSUEY</div>
+                    <div class="dropdown-item" data-value="Chinese Chicken Chopsuey" data-price="350" onclick="selectItem(this)"><span class="item-name">Chinese Chicken Chopsuey</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="American Chicken Chopsuey" data-price="350" onclick="selectItem(this)"><span class="item-name">American Chicken Chopsuey</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="American Veg Chopsuey" data-price="250" onclick="selectItem(this)"><span class="item-name">American Veg Chopsuey</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Chinese Veg Chopsuey" data-price="300" onclick="selectItem(this)"><span class="item-name">Chinese Veg Chopsuey</span><span class="item-price">Rs. 300</span></div>
+
+                    <!-- SOUP -->
+                    <div class="dropdown-category">SOUP</div>
+                    <div class="dropdown-item" data-value="Veg Soup" data-price="150" onclick="selectItem(this)"><span class="item-name">Veg Soup</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Chicken Soup" data-price="200" onclick="selectItem(this)"><span class="item-name">Chicken Soup</span><span class="item-price">Rs. 200</span></div>
+                    <div class="dropdown-item" data-value="Mushroom Soup" data-price="210" onclick="selectItem(this)"><span class="item-name">Mushroom Soup</span><span class="item-price">Rs. 210</span></div>
+                    <div class="dropdown-item" data-value="Hot and Soup" data-price="230" onclick="selectItem(this)"><span class="item-name">Hot and Soup</span><span class="item-price">Rs. 230</span></div>
+
+                    <!-- BIRYANI -->
+                    <div class="dropdown-category">BIRYANI</div>
+                    <div class="dropdown-item" data-value="Veg Biryani" data-price="250" onclick="selectItem(this)"><span class="item-name">Veg Biryani</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Chicken Biryani" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken Biryani</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Egg Biryani" data-price="270" onclick="selectItem(this)"><span class="item-name">Egg Biryani</span><span class="item-price">Rs. 270</span></div>
+
+                    <!-- SAUSAGE -->
+                    <div class="dropdown-category">SAUSAGE</div>
+                    <div class="dropdown-item" data-value="Chicken Sausage" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken Sausage</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Buff Sausage" data-price="250" onclick="selectItem(this)"><span class="item-name">Buff Sausage</span><span class="item-price">Rs. 250</span></div>
+
+                    <!-- CORN DOG -->
+                    <div class="dropdown-category">CORN DOG</div>
+                    <div class="dropdown-item" data-value="Chicken Corn Dog" data-price="110" onclick="selectItem(this)"><span class="item-name">Chicken Corn Dog</span><span class="item-price">Rs. 110</span></div>
+                    <div class="dropdown-item" data-value="Buff Corn Dog" data-price="250" onclick="selectItem(this)"><span class="item-name">Buff Corn Dog</span><span class="item-price">Rs. 250</span></div>
+
+                    <!-- SPECIAL DISH -->
+                    <div class="dropdown-category">SPECIAL DISH</div>
+                    <div class="dropdown-item" data-value="Special Combo Set" data-price="900" onclick="selectItem(this)"><span class="item-name">Special Combo Set</span><span class="item-price">Rs. 900</span></div>
+                    <div class="dropdown-item" data-value="Family Combo Set" data-price="1200" onclick="selectItem(this)"><span class="item-name">Family Combo Set</span><span class="item-price">Rs. 1200</span></div>
+
+                    <!-- CHICKEN ITEMS -->
+                    <div class="dropdown-category">CHICKEN ITEMS</div>
+                    <div class="dropdown-item" data-value="Chicken Chilli" data-price="350" onclick="selectItem(this)"><span class="item-name">Chicken Chilli</span><span class="item-price">Rs. 350</span></div>
+                    <div class="dropdown-item" data-value="Chicken Roast" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken Roast</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Chicken Lollipop" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken Lollipop</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Chicken Drumstick" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken Drumstick</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Chicken Wings" data-price="280" onclick="selectItem(this)"><span class="item-name">Chicken Wings</span><span class="item-price">Rs. 280</span></div>
+                    <div class="dropdown-item" data-value="Chicken Hot Wings" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken Hot Wings</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Black Pepper Chicken" data-price="290" onclick="selectItem(this)"><span class="item-name">Black Pepper Chicken</span><span class="item-price">Rs. 290</span></div>
+                    <div class="dropdown-item" data-value="Chicken 65" data-price="300" onclick="selectItem(this)"><span class="item-name">Chicken 65</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Chicken Choila" data-price="250" onclick="selectItem(this)"><span class="item-name">Chicken Choila</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Chicken Kurkure" data-price="280" onclick="selectItem(this)"><span class="item-name">Chicken Kurkure</span><span class="item-price">Rs. 280</span></div>
+                    <div class="dropdown-item" data-value="Krispy Chicken" data-price="300" onclick="selectItem(this)"><span class="item-name">Krispy Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Singapore Chicken" data-price="300" onclick="selectItem(this)"><span class="item-name">Singapore Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Manchurian Chicken" data-price="300" onclick="selectItem(this)"><span class="item-name">Manchurian Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Demi Chicken" data-price="320" onclick="selectItem(this)"><span class="item-name">Demi Chicken</span><span class="item-price">Rs. 320</span></div>
+                    <div class="dropdown-item" data-value="Tawa Chicken" data-price="300" onclick="selectItem(this)"><span class="item-name">Tawa Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Sesame Grilled Chicken" data-price="300" onclick="selectItem(this)"><span class="item-name">Sesame Grilled Chicken</span><span class="item-price">Rs. 300</span></div>
+
+                    <!-- PAROTHA -->
+                    <div class="dropdown-category">PAROTHA</div>
+                    <div class="dropdown-item" data-value="Aalu Parotha" data-price="120" onclick="selectItem(this)"><span class="item-name">Aalu Parotha</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Paneer Parotha" data-price="150" onclick="selectItem(this)"><span class="item-name">Paneer Parotha</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Egg Parotha" data-price="150" onclick="selectItem(this)"><span class="item-name">Egg Parotha</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Chicken Parotha" data-price="180" onclick="selectItem(this)"><span class="item-name">Chicken Parotha</span><span class="item-price">Rs. 180</span></div>
+
+                    <!-- REFRESHER -->
+                    <div class="dropdown-category">REFRESHER</div>
+                    <div class="dropdown-item" data-value="Lemon Soda" data-price="30" onclick="selectItem(this)"><span class="item-name">Lemon Soda</span><span class="item-price">Rs. 30</span></div>
+                    <div class="dropdown-item" data-value="Americano Double" data-price="150" onclick="selectItem(this)"><span class="item-name">Americano Double</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Americano Single" data-price="120" onclick="selectItem(this)"><span class="item-name">Americano Single</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Cappuccino" data-price="180" onclick="selectItem(this)"><span class="item-name">Cappuccino</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Virgin Mojito" data-price="250" onclick="selectItem(this)"><span class="item-name">Virgin Mojito</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Strawberry Mojito" data-price="300" onclick="selectItem(this)"><span class="item-name">Strawberry Mojito</span><span class="item-price">Rs. 300</span></div>
+                    <div class="dropdown-item" data-value="Blue Lagoon" data-price="300" onclick="selectItem(this)"><span class="item-name">Blue Lagoon</span><span class="item-price">Rs. 300</span></div>
+
+                    <!-- HOT BEVERAGE -->
+                    <div class="dropdown-category">HOT BEVERAGE</div>
+                    <div class="dropdown-item" data-value="Black Tea" data-price="20" onclick="selectItem(this)"><span class="item-name">Black Tea</span><span class="item-price">Rs. 20</span></div>
+                    <div class="dropdown-item" data-value="Lemon Tea" data-price="30" onclick="selectItem(this)"><span class="item-name">Lemon Tea</span><span class="item-price">Rs. 30</span></div>
+                    <div class="dropdown-item" data-value="Milk Tea" data-price="30" onclick="selectItem(this)"><span class="item-name">Milk Tea</span><span class="item-price">Rs. 30</span></div>
+                    <div class="dropdown-item" data-value="Hot Lemon" data-price="50" onclick="selectItem(this)"><span class="item-name">Hot Lemon</span><span class="item-price">Rs. 50</span></div>
+                    <div class="dropdown-item" data-value="Hot Lemon With Honey" data-price="80" onclick="selectItem(this)"><span class="item-name">Hot Lemon With Honey</span><span class="item-price">Rs. 80</span></div>
+                    <div class="dropdown-item" data-value="Black Coffee" data-price="80" onclick="selectItem(this)"><span class="item-name">Black Coffee</span><span class="item-price">Rs. 80</span></div>
+                    <div class="dropdown-item" data-value="Milk Coffee" data-price="100" onclick="selectItem(this)"><span class="item-name">Milk Coffee</span><span class="item-price">Rs. 100</span></div>
+
+                    <!-- COLD DRINKS -->
+                    <div class="dropdown-category">COLD DRINKS</div>
+                    <div class="dropdown-item" data-value="Fanta" data-price="65" onclick="selectItem(this)"><span class="item-name">Fanta</span><span class="item-price">Rs. 65</span></div>
+                    <div class="dropdown-item" data-value="Sprite" data-price="65" onclick="selectItem(this)"><span class="item-name">Sprite</span><span class="item-price">Rs. 65</span></div>
+                    <div class="dropdown-item" data-value="Coke" data-price="65" onclick="selectItem(this)"><span class="item-name">Coke</span><span class="item-price">Rs. 65</span></div>
+                    <div class="dropdown-item" data-value="Masala Sprite" data-price="100" onclick="selectItem(this)"><span class="item-name">Masala Sprite</span><span class="item-price">Rs. 100</span></div>
+                    <div class="dropdown-item" data-value="Fruity" data-price="35" onclick="selectItem(this)"><span class="item-name">Fruity</span><span class="item-price">Rs. 35</span></div>
+                    <div class="dropdown-item" data-value="Litchi Juice" data-price="40" onclick="selectItem(this)"><span class="item-name">Litchi Juice</span><span class="item-price">Rs. 40</span></div>
+                    <div class="dropdown-item" data-value="Red Blue" data-price="150" onclick="selectItem(this)"><span class="item-name">Red Blue</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Water" data-price="35" onclick="selectItem(this)"><span class="item-name">Water</span><span class="item-price">Rs. 35</span></div>
+
+                    <!-- JUICE -->
+                    <div class="dropdown-category">JUICE</div>
+                    <div class="dropdown-item" data-value="Pinnaaple Lassi" data-price="80" onclick="selectItem(this)"><span class="item-name">Pinnaaple Lassi</span><span class="item-price">Rs. 80</span></div>
+                    <div class="dropdown-item" data-value="Banana Lassi" data-price="100" onclick="selectItem(this)"><span class="item-name">Banana Lassi</span><span class="item-price">Rs. 100</span></div>
+                    <div class="dropdown-item" data-value="Watermelon Juice" data-price="150" onclick="selectItem(this)"><span class="item-name">Watermelon Juice</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Mix Fruit Juice" data-price="300" onclick="selectItem(this)"><span class="item-name">Mix Fruit Juice</span><span class="item-price">Rs. 300</span></div>
+
+                    <!-- OMLET -->
+                    <div class="dropdown-category">OMLET</div>
+                    <div class="dropdown-item" data-value="Plain Omlet" data-price="100" onclick="selectItem(this)"><span class="item-name">Plain Omlet</span><span class="item-price">Rs. 100</span></div>
+                    <div class="dropdown-item" data-value="Masala Omlet" data-price="140" onclick="selectItem(this)"><span class="item-name">Masala Omlet</span><span class="item-price">Rs. 140</span></div>
+                    <div class="dropdown-item" data-value="Poached (Half Fry)" data-price="100" onclick="selectItem(this)"><span class="item-name">Poached (Half Fry)</span><span class="item-price">Rs. 100</span></div>
+
+                    <!-- MAGGI -->
+                    <div class="dropdown-category">MAGGI</div>
+                    <div class="dropdown-item" data-value="Plain Maggi Masala" data-price="110" onclick="selectItem(this)"><span class="item-name">Plain Maggi Masala</span><span class="item-price">Rs. 110</span></div>
+                    <div class="dropdown-item" data-value="Masala Maggi" data-price="140" onclick="selectItem(this)"><span class="item-name">Masala Maggi</span><span class="item-price">Rs. 140</span></div>
+                    <div class="dropdown-item" data-value="Chicken Maggi Masala" data-price="180" onclick="selectItem(this)"><span class="item-name">Chicken Maggi Masala</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Buff Maggi Masala" data-price="180" onclick="selectItem(this)"><span class="item-name">Buff Maggi Masala</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Cheese Maggi Masala" data-price="220" onclick="selectItem(this)"><span class="item-name">Cheese Maggi Masala</span><span class="item-price">Rs. 220</span></div>
+                    <div class="dropdown-item" data-value="Butter Maggi Masala" data-price="180" onclick="selectItem(this)"><span class="item-name">Butter Maggi Masala</span><span class="item-price">Rs. 180</span></div>
+                    <div class="dropdown-item" data-value="Egg Maggi Masala" data-price="160" onclick="selectItem(this)"><span class="item-name">Egg Maggi Masala</span><span class="item-price">Rs. 160</span></div>
+                    <div class="dropdown-item" data-value="Mixed Maggi Masala" data-price="250" onclick="selectItem(this)"><span class="item-name">Mixed Maggi Masala</span><span class="item-price">Rs. 250</span></div>
+                    <div class="dropdown-item" data-value="Mushroom Maggi" data-price="200" onclick="selectItem(this)"><span class="item-name">Mushroom Maggi</span><span class="item-price">Rs. 200</span></div>
+
+                    <!-- SIZZLER -->
+                    <div class="dropdown-category">SIZZLER</div>
+                    <div class="dropdown-item" data-value="Veg Sizzler" data-price="400" onclick="selectItem(this)"><span class="item-name">Veg Sizzler</span><span class="item-price">Rs. 400</span></div>
+                    <div class="dropdown-item" data-value="Chicken Sizzler" data-price="650" onclick="selectItem(this)"><span class="item-name">Chicken Sizzler</span><span class="item-price">Rs. 650</span></div>
+
+                    <!-- MOMO -->
+                    <div class="dropdown-category">MOMO</div>
+                    <div class="dropdown-item" data-value="Chicken Momo (Fry)" data-price="130" onclick="selectItem(this)"><span class="item-name">Chicken Momo (Fry)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Chicken Momo (Steam)" data-price="120" onclick="selectItem(this)"><span class="item-name">Chicken Momo (Steam)</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Chicken Momo (Kothy)" data-price="150" onclick="selectItem(this)"><span class="item-name">Chicken Momo (Kothy)</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Chicken Momo (C. Momo)" data-price="170" onclick="selectItem(this)"><span class="item-name">Chicken Momo (C. Momo)</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Chicken Momo (Jhol)" data-price="130" onclick="selectItem(this)"><span class="item-name">Chicken Momo (Jhol)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Buff Momo (Fry)" data-price="130" onclick="selectItem(this)"><span class="item-name">Buff Momo (Fry)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Buff Momo (Steam)" data-price="120" onclick="selectItem(this)"><span class="item-name">Buff Momo (Steam)</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Buff Momo (Kothy)" data-price="150" onclick="selectItem(this)"><span class="item-name">Buff Momo (Kothy)</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Buff Momo (C. Momo)" data-price="170" onclick="selectItem(this)"><span class="item-name">Buff Momo (C. Momo)</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Buff Momo (Jhol)" data-price="130" onclick="selectItem(this)"><span class="item-name">Buff Momo (Jhol)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Veg Momo (Fry)" data-price="130" onclick="selectItem(this)"><span class="item-name">Veg Momo (Fry)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="dropdown-item" data-value="Veg Momo (Steam)" data-price="120" onclick="selectItem(this)"><span class="item-name">Veg Momo (Steam)</span><span class="item-price">Rs. 120</span></div>
+                    <div class="dropdown-item" data-value="Veg Momo (Kothy)" data-price="150" onclick="selectItem(this)"><span class="item-name">Veg Momo (Kothy)</span><span class="item-price">Rs. 150</span></div>
+                    <div class="dropdown-item" data-value="Veg Momo (C. Momo)" data-price="170" onclick="selectItem(this)"><span class="item-name">Veg Momo (C. Momo)</span><span class="item-price">Rs. 170</span></div>
+                    <div class="dropdown-item" data-value="Veg Momo (Jhol)" data-price="130" onclick="selectItem(this)"><span class="item-name">Veg Momo (Jhol)</span><span class="item-price">Rs. 130</span></div>
+                </div>
+            </div>
+            <!-- Hidden select for compatibility -->
+            <select id="itemSelect" style="display: none;" onchange="onItemSelect()">
+                <option value="">Choose an item...</option>
+                <option value="Gorkha Strong Small" data-price="230">Gorkha Strong Small - Rs. 230</option>
+                <option value="Gorkha Strong" data-price="400">Gorkha Strong - Rs. 400</option>
+                <option value="Gorkha Strong Pre" data-price="550">Gorkha Strong Pre - Rs. 550</option>
+                <option value="Tuborg" data-price="550">Tuborg - Rs. 550</option>
+                <option value="Barahsinghe" data-price="550">Barahsinghe - Rs. 550</option>
+                <option value="Carlsberg" data-price="600">Carlsberg - Rs. 600</option>
+                <option value="Apple Cider" data-price="240">Apple Cider - Rs. 240</option>
+                <option value="Old Durbar (Black)" data-price="555">Old Durbar (Black) - Rs. 555</option>
+                <option value="Old Durbar (Yellow)" data-price="500">Old Durbar (Yellow) - Rs. 500</option>
+                <option value="8848" data-price="350">8848 - Rs. 350</option>
+                <option value="Vodka Ruslan" data-price="350">Vodka Ruslan - Rs. 350</option>
+                <option value="Golden Oak" data-price="200">Golden Oak - Rs. 200</option>
+                <option value="Red Signature" data-price="350">Red Signature - Rs. 350</option>
+                <option value="Green Signature" data-price="350">Green Signature - Rs. 350</option>
+                <option value="Khukuri Rum" data-price="375">Khukuri Rum - Rs. 375</option>
+                <option value="Highlanders" data-price="200">Highlanders - Rs. 200</option>
+                <option value="Gorkha Guns" data-price="550">Gorkha Guns - Rs. 550</option>
+                <option value="Veg Chowmein" data-price="110">Veg Chowmein - Rs. 110</option>
+                <option value="Buff Chowmein" data-price="160">Buff Chowmein - Rs. 160</option>
+                <option value="Chicken Chowmein" data-price="180">Chicken Chowmein - Rs. 180</option>
+                <option value="Egg Chowmein" data-price="140">Egg Chowmein - Rs. 140</option>
+                <option value="Mix Chowmein" data-price="200">Mix Chowmein - Rs. 200</option>
+                <option value="Hakka Noodles" data-price="200">Hakka Noodles - Rs. 200</option>
+                <option value="Keema Noodles" data-price="180">Keema Noodles - Rs. 180</option>
+                <option value="Schezwan Noodles" data-price="180">Schezwan Noodles - Rs. 180</option>
+                <option value="Chicken Khaja Set" data-price="280">Chicken Khaja Set - Rs. 280</option>
+                <option value="Buff Khaja Set" data-price="250">Buff Khaja Set - Rs. 250</option>
+                <option value="Mix Khaja Set" data-price="300">Mix Khaja Set - Rs. 300</option>
+                <option value="Veg Khaja Set" data-price="200">Veg Khaja Set - Rs. 200</option>
+                <option value="Mutton Khaja Set" data-price="350">Mutton Khaja Set - Rs. 350</option>
+                <option value="Bhutan Khaja Set" data-price="250">Bhutan Khaja Set - Rs. 250</option>
+                <option value="Pork Khaja Set" data-price="300">Pork Khaja Set - Rs. 300</option>
+                <option value="Chicken Sekuwa" data-price="200">Chicken Sekuwa - Rs. 200</option>
+                <option value="Buff Sekuwa" data-price="180">Buff Sekuwa - Rs. 180</option>
+                <option value="Mutton Sekuwa" data-price="350">Mutton Sekuwa - Rs. 350</option>
+                <option value="Pork Sekuwa" data-price="220">Pork Sekuwa - Rs. 220</option>
+                <option value="Wings Poleko" data-price="280">Wings Poleko - Rs. 280</option>
+                <option value="Domistic Poleko" data-price="300">Domistic Poleko - Rs. 300</option>
+                <option value="Lasun Poleko" data-price="100">Lasun Poleko - Rs. 100</option>
+                <option value="French Fry" data-price="120">French Fry - Rs. 120</option>
+                <option value="Aalu Sadako" data-price="120">Aalu Sadako - Rs. 120</option>
+                <option value="Aalu Jira" data-price="120">Aalu Jira - Rs. 120</option>
+                <option value="Mustan Aalu" data-price="150">Mustan Aalu - Rs. 150</option>
+                <option value="Bhatmas Sadako" data-price="120">Bhatmas Sadako - Rs. 120</option>
+                <option value="Peanuts Sadako" data-price="130">Peanuts Sadako - Rs. 130</option>
+                <option value="Wai-Wai Sadako" data-price="100">Wai-Wai Sadako - Rs. 100</option>
+                <option value="Paneer Sadako" data-price="200">Paneer Sadako - Rs. 200</option>
+                <option value="Soyabean Choila" data-price="200">Soyabean Choila - Rs. 200</option>
+                <option value="Paneer Chilli" data-price="250">Paneer Chilli - Rs. 250</option>
+                <option value="Mushroom Chilli" data-price="250">Mushroom Chilli - Rs. 250</option>
+                <option value="Veg Pakauda" data-price="150">Veg Pakauda - Rs. 150</option>
+                <option value="Mushroom Pakauda" data-price="200">Mushroom Pakauda - Rs. 200</option>
+                <option value="Gedagudi Sadako" data-price="180">Gedagudi Sadako - Rs. 180</option>
+                <option value="Mixed Veg Saute" data-price="200">Mixed Veg Saute - Rs. 200</option>
+                <option value="Sweet Corn Sadako" data-price="150">Sweet Corn Sadako - Rs. 150</option>
+                <option value="French Fry Chilli" data-price="200">French Fry Chilli - Rs. 200</option>
+                <option value="Chicken Katti Roll" data-price="170">Chicken Katti Roll - Rs. 170</option>
+                <option value="Veg Katti Roll" data-price="130">Veg Katti Roll - Rs. 130</option>
+                <option value="Paneer Katti Roll" data-price="170">Paneer Katti Roll - Rs. 170</option>
+                <option value="Egg Katti Roll" data-price="150">Egg Katti Roll - Rs. 150</option>
+                <option value="Chicken Burger" data-price="200">Chicken Burger - Rs. 200</option>
+                <option value="Veg Burger" data-price="150">Veg Burger - Rs. 150</option>
+                <option value="Cheese Burger" data-price="220">Cheese Burger - Rs. 220</option>
+                <option value="Cheese Pizza" data-price="300">Cheese Pizza - Rs. 300</option>
+                <option value="Chicken Pizza" data-price="350">Chicken Pizza - Rs. 350</option>
+                <option value="Mixed Pizza" data-price="400">Mixed Pizza - Rs. 400</option>
+                <option value="Veg Pizza" data-price="250">Veg Pizza - Rs. 250</option>
+                <option value="Paneer Pizza" data-price="300">Paneer Pizza - Rs. 300</option>
+                <option value="Veg Sandwich" data-price="170">Veg Sandwich - Rs. 170</option>
+                <option value="Chicken Sandwich" data-price="220">Chicken Sandwich - Rs. 220</option>
+                <option value="Paneer Sandwich" data-price="220">Paneer Sandwich - Rs. 220</option>
+                <option value="Egg Sandwich" data-price="190">Egg Sandwich - Rs. 190</option>
+                <option value="Mixed Sandwich" data-price="250">Mixed Sandwich - Rs. 250</option>
+                <option value="Veg Fried Rice" data-price="150">Veg Fried Rice - Rs. 150</option>
+                <option value="Buff Fried Rice" data-price="190">Buff Fried Rice - Rs. 190</option>
+                <option value="Chicken Fried Rice" data-price="210">Chicken Fried Rice - Rs. 210</option>
+                <option value="Mixed Fried Rice" data-price="250">Mixed Fried Rice - Rs. 250</option>
+                <option value="Egg Fried Rice" data-price="170">Egg Fried Rice - Rs. 170</option>
+                <option value="Mushroom Fried Rice" data-price="220">Mushroom Fried Rice - Rs. 220</option>
+                <option value="Jira Fried Rice" data-price="150">Jira Fried Rice - Rs. 150</option>
+                <option value="Season Fried Rice" data-price="280">Season Fried Rice - Rs. 280</option>
+                <option value="Veg Thukpa" data-price="150">Veg Thukpa - Rs. 150</option>
+                <option value="Egg Thukpa" data-price="180">Egg Thukpa - Rs. 180</option>
+                <option value="Buff Thukpa" data-price="190">Buff Thukpa - Rs. 190</option>
+                <option value="Chicken Thukpa" data-price="200">Chicken Thukpa - Rs. 200</option>
+                <option value="Mixed Thukpa" data-price="250">Mixed Thukpa - Rs. 250</option>
+                <option value="Chinese Chicken Chopsuey" data-price="350">Chinese Chicken Chopsuey - Rs. 350</option>
+                <option value="American Chicken Chopsuey" data-price="350">American Chicken Chopsuey - Rs. 350</option>
+                <option value="American Veg Chopsuey" data-price="250">American Veg Chopsuey - Rs. 250</option>
+                <option value="Chinese Veg Chopsuey" data-price="300">Chinese Veg Chopsuey - Rs. 300</option>
+                <option value="Veg Soup" data-price="150">Veg Soup - Rs. 150</option>
+                <option value="Chicken Soup" data-price="200">Chicken Soup - Rs. 200</option>
+                <option value="Mushroom Soup" data-price="210">Mushroom Soup - Rs. 210</option>
+                <option value="Hot and Soup" data-price="230">Hot and Soup - Rs. 230</option>
+                <option value="Veg Biryani" data-price="250">Veg Biryani - Rs. 250</option>
+                <option value="Chicken Biryani" data-price="300">Chicken Biryani - Rs. 300</option>
+                <option value="Egg Biryani" data-price="270">Egg Biryani - Rs. 270</option>
+                <option value="Chicken Sausage" data-price="300">Chicken Sausage - Rs. 300</option>
+                <option value="Buff Sausage" data-price="250">Buff Sausage - Rs. 250</option>
+                <option value="Chicken Corn Dog" data-price="110">Chicken Corn Dog - Rs. 110</option>
+                <option value="Buff Corn Dog" data-price="250">Buff Corn Dog - Rs. 250</option>
+                <option value="Special Combo Set" data-price="900">Special Combo Set - Rs. 900</option>
+                <option value="Family Combo Set" data-price="1200">Family Combo Set - Rs. 1200</option>
+                <option value="Chicken Chilli" data-price="350">Chicken Chilli - Rs. 350</option>
+                <option value="Chicken Roast" data-price="300">Chicken Roast - Rs. 300</option>
+                <option value="Chicken Lollipop" data-price="300">Chicken Lollipop - Rs. 300</option>
+                <option value="Chicken Drumstick" data-price="300">Chicken Drumstick - Rs. 300</option>
+                <option value="Chicken Wings" data-price="280">Chicken Wings - Rs. 280</option>
+                <option value="Chicken Hot Wings" data-price="300">Chicken Hot Wings - Rs. 300</option>
+                <option value="Black Pepper Chicken" data-price="290">Black Pepper Chicken - Rs. 290</option>
+                <option value="Chicken 65" data-price="300">Chicken 65 - Rs. 300</option>
+                <option value="Chicken Choila" data-price="250">Chicken Choila - Rs. 250</option>
+                <option value="Chicken Kurkure" data-price="280">Chicken Kurkure - Rs. 280</option>
+                <option value="Krispy Chicken" data-price="300">Krispy Chicken - Rs. 300</option>
+                <option value="Singapore Chicken" data-price="300">Singapore Chicken - Rs. 300</option>
+                <option value="Manchurian Chicken" data-price="300">Manchurian Chicken - Rs. 300</option>
+                <option value="Demi Chicken" data-price="320">Demi Chicken - Rs. 320</option>
+                <option value="Tawa Chicken" data-price="300">Tawa Chicken - Rs. 300</option>
+                <option value="Sesame Grilled Chicken" data-price="300">Sesame Grilled Chicken - Rs. 300</option>
+                <option value="Aalu Parotha" data-price="120">Aalu Parotha - Rs. 120</option>
+                <option value="Paneer Parotha" data-price="150">Paneer Parotha - Rs. 150</option>
+                <option value="Egg Parotha" data-price="150">Egg Parotha - Rs. 150</option>
+                <option value="Chicken Parotha" data-price="180">Chicken Parotha - Rs. 180</option>
+                <option value="Lemon Soda" data-price="30">Lemon Soda - Rs. 30</option>
+                <option value="Americano Double" data-price="150">Americano Double - Rs. 150</option>
+                <option value="Americano Single" data-price="120">Americano Single - Rs. 120</option>
+                <option value="Cappuccino" data-price="180">Cappuccino - Rs. 180</option>
+                <option value="Virgin Mojito" data-price="250">Virgin Mojito - Rs. 250</option>
+                <option value="Strawberry Mojito" data-price="300">Strawberry Mojito - Rs. 300</option>
+                <option value="Blue Lagoon" data-price="300">Blue Lagoon - Rs. 300</option>
+                <option value="Black Tea" data-price="20">Black Tea - Rs. 20</option>
+                <option value="Lemon Tea" data-price="30">Lemon Tea - Rs. 30</option>
+                <option value="Milk Tea" data-price="30">Milk Tea - Rs. 30</option>
+                <option value="Hot Lemon" data-price="50">Hot Lemon - Rs. 50</option>
+                <option value="Hot Lemon With Honey" data-price="80">Hot Lemon With Honey - Rs. 80</option>
+                <option value="Black Coffee" data-price="80">Black Coffee - Rs. 80</option>
+                <option value="Milk Coffee" data-price="100">Milk Coffee - Rs. 100</option>
+                <option value="Fanta" data-price="65">Fanta - Rs. 65</option>
+                <option value="Sprite" data-price="65">Sprite - Rs. 65</option>
+                <option value="Coke" data-price="65">Coke - Rs. 65</option>
+                <option value="Masala Sprite" data-price="100">Masala Sprite - Rs. 100</option>
+                <option value="Fruity" data-price="35">Fruity - Rs. 35</option>
+                <option value="Litchi Juice" data-price="40">Litchi Juice - Rs. 40</option>
+                <option value="Red Blue" data-price="150">Red Blue - Rs. 150</option>
+                <option value="Water" data-price="35">Water - Rs. 35</option>
+                <option value="Pinnaaple Lassi" data-price="80">Pinnaaple Lassi - Rs. 80</option>
+                <option value="Banana Lassi" data-price="100">Banana Lassi - Rs. 100</option>
+                <option value="Watermelon Juice" data-price="150">Watermelon Juice - Rs. 150</option>
+                <option value="Mix Fruit Juice" data-price="300">Mix Fruit Juice - Rs. 300</option>
+                <option value="Plain Omlet" data-price="100">Plain Omlet - Rs. 100</option>
+                <option value="Masala Omlet" data-price="140">Masala Omlet - Rs. 140</option>
+                <option value="Poached (Half Fry)" data-price="100">Poached (Half Fry) - Rs. 100</option>
+                <option value="Plain Maggi Masala" data-price="110">Plain Maggi Masala - Rs. 110</option>
+                <option value="Masala Maggi" data-price="140">Masala Maggi - Rs. 140</option>
+                <option value="Chicken Maggi Masala" data-price="180">Chicken Maggi Masala - Rs. 180</option>
+                <option value="Buff Maggi Masala" data-price="180">Buff Maggi Masala - Rs. 180</option>
+                <option value="Cheese Maggi Masala" data-price="220">Cheese Maggi Masala - Rs. 220</option>
+                <option value="Butter Maggi Masala" data-price="180">Butter Maggi Masala - Rs. 180</option>
+                <option value="Egg Maggi Masala" data-price="160">Egg Maggi Masala - Rs. 160</option>
+                <option value="Mixed Maggi Masala" data-price="250">Mixed Maggi Masala - Rs. 250</option>
+                <option value="Mushroom Maggi" data-price="200">Mushroom Maggi - Rs. 200</option>
+                <option value="Veg Sizzler" data-price="400">Veg Sizzler - Rs. 400</option>
+                <option value="Chicken Sizzler" data-price="650">Chicken Sizzler - Rs. 650</option>
+                <option value="Chicken Momo (Fry)" data-price="130">Chicken Momo (Fry) - Rs. 130</option>
+                <option value="Chicken Momo (Steam)" data-price="120">Chicken Momo (Steam) - Rs. 120</option>
+                <option value="Chicken Momo (Kothy)" data-price="150">Chicken Momo (Kothy) - Rs. 150</option>
+                <option value="Chicken Momo (C. Momo)" data-price="170">Chicken Momo (C. Momo) - Rs. 170</option>
+                <option value="Chicken Momo (Jhol)" data-price="130">Chicken Momo (Jhol) - Rs. 130</option>
+                <option value="Buff Momo (Fry)" data-price="130">Buff Momo (Fry) - Rs. 130</option>
+                <option value="Buff Momo (Steam)" data-price="120">Buff Momo (Steam) - Rs. 120</option>
+                <option value="Buff Momo (Kothy)" data-price="150">Buff Momo (Kothy) - Rs. 150</option>
+                <option value="Buff Momo (C. Momo)" data-price="170">Buff Momo (C. Momo) - Rs. 170</option>
+                <option value="Buff Momo (Jhol)" data-price="130">Buff Momo (Jhol) - Rs. 130</option>
+                <option value="Veg Momo (Fry)" data-price="130">Veg Momo (Fry) - Rs. 130</option>
+                <option value="Veg Momo (Steam)" data-price="120">Veg Momo (Steam) - Rs. 120</option>
+                <option value="Veg Momo (Kothy)" data-price="150">Veg Momo (Kothy) - Rs. 150</option>
+                <option value="Veg Momo (C. Momo)" data-price="170">Veg Momo (C. Momo) - Rs. 170</option>
+                <option value="Veg Momo (Jhol)" data-price="130">Veg Momo (Jhol) - Rs. 130</option>
+            </select>
+            
+            <div id="quantitySelector" style="display: none; margin-top: var(--space-4);">
+                <label class="input-label">Quantity</label>
+                <div class="qty-control">
+                    <button type="button" class="qty-btn" onclick="changeQty(-1)">
+                        <i data-lucide="minus" style="width: 16px; height: 16px;"></i>
+                    </button>
+                    <input type="number" id="itemQty" class="qty-input" value="1" min="1" max="99" onchange="updatePricePreview()">
+                    <button type="button" class="qty-btn" onclick="changeQty(1)">
+                        <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="price-preview" id="pricePreview" style="display: none;">
+                <span class="price-calc"></span>
+                <span class="price-total"></span>
+            </div>
+            
+            <button type="button" class="btn btn-primary btn-full" id="addBtn" onclick="addItem()" disabled>
+                <i data-lucide="plus-circle" style="width: 18px; height: 18px;"></i>
+                Add to Order
+            </button>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="section-card">
+            <h2 class="section-title" style="margin-bottom: var(--space-4);">Actions</h2>
+            <div class="action-grid">
+                <button type="button" class="btn btn-secondary" onclick="showBill()">
+                    <i data-lucide="receipt" style="width: 18px; height: 18px;"></i>
+                    View & Print Bill
+                </button>
+                
+                <button type="button" class="btn btn-primary" id="placeOrderBtn" onclick="sendToKitchen()" disabled>
+                    <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+                    Place Order
+                </button>
+                
+                <button type="button" class="btn btn-danger" onclick="confirmClearTable()">
+                    <i data-lucide="trash-2" style="width: 18px; height: 18px;"></i>
+                    Clear Table
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+    
+    <!-- Confirmation Modal -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i data-lucide="alert-triangle"></i>
+            </div>
+            <h3 class="modal-title">Clear Table?</h3>
+            <p class="modal-text">This will remove all items from Table 5. This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="clearTable()">Yes, Clear</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAopdBP1iK8oo9Cf3kOlGExQdf-vKJIGXI",
+            authDomain: "cafe-cdb7c.firebaseapp.com",
+            databaseURL: "https://cafe-cdb7c-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cafe-cdb7c",
+            storageBucket: "cafe-cdb7c.firebasestorage.app",
+            messagingSenderId: "841540384612",
+            appId: "1:841540384612:web:e74574ea439c3796886c71"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        
+        const TABLE_ID = 'table5';
+        const TABLE_NUM = 5;
+        
+        // Update table number display
+        document.getElementById('tableNumberDisplay').textContent = TABLE_NUM;
+        
+        const tableRef = db.ref('tables/' + TABLE_ID);
+        
+        let currentItems = [];
+        let isOrderSent = false;
+        
+        // Load table data
+        tableRef.on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (data && data.items && data.items.length > 0) {
+                currentItems = data.items;
+                isOrderSent = data.sentToKitchen || false;
+                displayItems(currentItems);
+                updateOrderStatus(isOrderSent ? 'Sent to Kitchen' : 'Draft', isOrderSent ? 'sent' : 'draft');
+            } else {
+                currentItems = [];
+                isOrderSent = false;
+                showEmptyOrder();
+                updateOrderStatus('Draft', 'draft');
+            }
+            updateUI();
+        });
+        
+        function displayItems(items) {
+            const container = document.getElementById('orderItemsContainer');
+            let html = '<div class="order-items-list">';
+            let total = 0;
+            
+            items.forEach((item, index) => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                html += `
+                    <div class="order-item-row" data-index="${index}">
+                        <div class="item-details">
+                            <span class="item-name">${item.name}</span>
+                            <span class="item-calc">Rs. ${item.price} × ${item.qty}</span>
+                        </div>
+                        <div class="item-actions">
+                            <span class="item-total">Rs. ${itemTotal}</span>
+                            <button type="button" class="remove-item-btn" onclick="removeItem(${index})" title="Remove item">
+                                <i data-lucide="x"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+            
+            document.getElementById('totalAmount').textContent = `Rs. ${total}`;
+            document.getElementById('itemCount').textContent = `${items.length} item${items.length !== 1 ? 's' : ''}`;
+            
+            // Re-initialize icons for dynamically added content
+            lucide.createIcons();
+        }
+        
+        function showEmptyOrder() {
+            document.getElementById('orderItemsContainer').innerHTML = `
+                <div class="empty-order">
+                    <i data-lucide="clipboard-list"></i>
+                    <p>No items added yet</p>
+                    <p class="empty-hint">Select an item below to start</p>
+                </div>
+            `;
+            document.getElementById('totalAmount').textContent = 'Rs. 0';
+            document.getElementById('itemCount').textContent = '0 items';
+            lucide.createIcons();
+        }
+        
+        function updateOrderStatus(text, type) {
+            const statusEl = document.getElementById('orderStatus');
+            statusEl.textContent = text;
+            statusEl.className = 'order-status ' + type;
+        }
+        
+        function updateUI() {
+            const hasItems = currentItems.length > 0;
+            document.getElementById('placeOrderBtn').disabled = !hasItems || isOrderSent;
+            document.getElementById('addBtn').disabled = !document.getElementById('itemSelect').value;
+        }
+        
+        // Custom Dropdown Functions
+        function toggleDropdown() {
+            const menu = document.getElementById('dropdownMenu');
+            const trigger = document.querySelector('.dropdown-trigger');
+            menu.classList.toggle('show');
+            trigger.classList.toggle('active');
+            lucide.createIcons();
+        }
+        
+        function selectItem(element) {
+            const value = element.getAttribute('data-value');
+            const price = element.getAttribute('data-price');
+            const name = element.querySelector('.item-name').textContent;
+            
+            // Update hidden select
+            const select = document.getElementById('itemSelect');
+            select.value = value;
+            
+            // Update displayed text
+            document.getElementById('dropdownSelected').textContent = name + ' - Rs. ' + price;
+            
+            // Close dropdown
+            document.getElementById('dropdownMenu').classList.remove('show');
+            document.querySelector('.dropdown-trigger').classList.remove('active');
+            
+            // Trigger the original onItemSelect logic
+            onItemSelect();
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            const dropdown = document.getElementById('customDropdown');
+            if (!dropdown.contains(e.target)) {
+                document.getElementById('dropdownMenu').classList.remove('show');
+                document.querySelector('.dropdown-trigger').classList.remove('active');
+            }
+        });
+        
+        // Item selection
+        function onItemSelect() {
+            const select = document.getElementById('itemSelect');
+            const qtySelector = document.getElementById('quantitySelector');
+            const pricePreview = document.getElementById('pricePreview');
+            const addBtn = document.getElementById('addBtn');
+            
+            if (select.value) {
+                qtySelector.style.display = 'block';
+                pricePreview.style.display = 'flex';
+                addBtn.disabled = false;
+                document.getElementById('itemQty').value = 1;
+                updatePricePreview();
+                setTimeout(() => document.getElementById('itemQty').focus(), 100);
+            } else {
+                qtySelector.style.display = 'none';
+                pricePreview.style.display = 'none';
+                addBtn.disabled = true;
+            }
+        }
+        
+        // Quantity controls
+        function changeQty(delta) {
+            const input = document.getElementById('itemQty');
+            let newVal = parseInt(input.value) + delta;
+            if (newVal < 1) newVal = 1;
+            if (newVal > 99) newVal = 99;
+            input.value = newVal;
+            updatePricePreview();
+        }
+        
+        function updatePricePreview() {
+            const select = document.getElementById('itemSelect');
+            const qty = document.getElementById('itemQty').value;
+            const preview = document.getElementById('pricePreview');
+            
+            if (select.value) {
+                const price = parseInt(select.options[select.selectedIndex].dataset.price);
+                const total = price * qty;
+                preview.querySelector('.price-calc').textContent = `Rs. ${price} × ${qty}`;
+                preview.querySelector('.price-total').textContent = `= Rs. ${total}`;
+            }
+        }
+        
+        // Add item
+        function addItem() {
+            const select = document.getElementById('itemSelect');
+            const qty = parseInt(document.getElementById('itemQty').value);
+            
+            if (!select.value) return;
+            
+            const price = parseInt(select.options[select.selectedIndex].dataset.price);
+            const name = select.value;
+            
+            tableRef.once('value').then((snapshot) => {
+                let data = snapshot.val() || {};
+                if (!data.items) data.items = [];
+                
+                const existingIndex = data.items.findIndex(i => i.name === name);
+                if (existingIndex >= 0) {
+                    data.items[existingIndex].qty += qty;
+                } else {
+                    data.items.push({ name, price, qty, addedAt: Date.now() });
+                }
+                
+                data.expiresAt = Date.now() + (24 * 60 * 60 * 1000);
+                data.timestamp = Date.now();
+                data.sentToKitchen = false;
+                
+                tableRef.set(data).then(() => {
+                    select.value = '';
+                    document.getElementById('quantitySelector').style.display = 'none';
+                    document.getElementById('pricePreview').style.display = 'none';
+                    document.getElementById('addBtn').disabled = true;
+                    
+                    showToast('Added ' + qty + '× ' + name, 'success');
+                }).catch((error) => {
+                    showToast('Error saving item!', 'error');
+                });
+            });
+        }
+        
+        // Remove item
+        function removeItem(index) {
+            tableRef.once('value').then((snapshot) => {
+                const data = snapshot.val();
+                if (data && data.items) {
+                    const itemName = data.items[index].name;
+                    data.items.splice(index, 1);
+                    tableRef.set(data).then(() => {
+                        showToast('Removed ' + itemName, 'info');
+                    });
+                }
+            });
+        }
+        
+        // Send to kitchen
+        function sendToKitchen() {
+            if (currentItems.length === 0) {
+                showToast('No items to send', 'error');
+                return;
+            }
+            
+            tableRef.once('value').then((snapshot) => {
+                const data = snapshot.val();
+                const orderId = Date.now();
+                
+                const kitchenItems = data.items.map((item, index) => ({
+                    id: orderId + '_' + index,
+                    name: item.name,
+                    qty: item.qty,
+                    price: item.price,
+                    status: 'pending',
+                    tableNumber: TABLE_NUM,
+                    orderId: orderId,
+                    timestamp: Date.now()
+                }));
+                
+                const kitchenRef = db.ref('orders/' + orderId);
+                kitchenRef.set({
+                    tableNumber: TABLE_NUM,
+                    items: kitchenItems,
+                    itemList: data.items.map(i => i.qty + 'x ' + i.name).join(', '),
+                    status: 'pending',
+                    timestamp: Date.now()
+                }).then(() => {
+                    data.sentToKitchen = true;
+                    data.kitchenOrderId = orderId;
+                    tableRef.set(data).then(() => {
+                        showToast('Order sent to kitchen!', 'success');
+                        updateOrderStatus('Sent to Kitchen', 'sent');
+                    });
+                }).catch((error) => {
+                    showToast('Error sending order!', 'error');
+                });
+            });
+        }
+        
+        // Show bill
+        function showBill() {
+            if (currentItems.length === 0) {
+                showToast('No items to bill', 'error');
+                return;
+            }
+            
+            const subtotal = currentItems.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = 0;
+            const grandTotal = subtotal - discount;
+            
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-GB');
+            const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+            
+            let billHtml = '<div class="bill-modal" onclick="if(event.target===this)this.remove()">';
+            billHtml += '<div class="bill-receipt" onclick="event.stopPropagation()">';
+            
+            billHtml += '<div class="receipt-header">';
+            billHtml += '<h2>Mid Night Cafe</h2>';
+            billHtml += '<p class="receipt-address">Bharatpur-10, Chitwan</p>';
+            billHtml += '</div>';
+            
+            billHtml += '<div class="receipt-meta">';
+            billHtml += '<div class="receipt-meta-item"><span class="receipt-meta-label">S.N.</span><span class="receipt-meta-value">' + TABLE_NUM + '</span></div>';
+            billHtml += '<div class="receipt-meta-item"><span class="receipt-meta-label">Date</span><span class="receipt-meta-value">' + dateStr + '</span></div>';
+            billHtml += '<div class="receipt-meta-item"><span class="receipt-meta-label">Time</span><span class="receipt-meta-value">' + timeStr + '</span></div>';
+            billHtml += '<div class="receipt-meta-item"><span class="receipt-meta-label">Table</span><span class="receipt-meta-value">' + TABLE_NUM + '</span></div>';
+            billHtml += '</div>';
+            
+            billHtml += '<div class="receipt-table-section">';
+            billHtml += '<div class="receipt-table-header">';
+            billHtml += '<span>S.N.</span><span>Item Name</span><span>Qty</span><span>Rate</span><span>Total</span>';
+            billHtml += '</div>';
+            
+            currentItems.forEach((item, index) => {
+                billHtml += '<div class="receipt-table-row">';
+                billHtml += '<span>' + (index + 1) + '</span>';
+                billHtml += '<span>' + item.name + '</span>';
+                billHtml += '<span>' + item.qty + '</span>';
+                billHtml += '<span>Rs. ' + item.price + '</span>';
+                billHtml += '<span>Rs. ' + (item.price * item.qty) + '</span>';
+                billHtml += '</div>';
+            });
+            
+            billHtml += '</div>';
+            
+            billHtml += '<div class="receipt-totals">';
+            billHtml += '<div class="receipt-total-row"><span>Subtotal:</span><span>Rs. ' + subtotal + '</span></div>';
+            billHtml += '<div class="receipt-total-row"><span>Discount (if any):</span><span>Rs. ' + discount + '</span></div>';
+            billHtml += '<div class="receipt-total-row grand-total"><span>Grand Total:</span><span>Rs. ' + grandTotal + '</span></div>';
+            billHtml += '</div>';
+            
+            billHtml += '<div class="receipt-footer">';
+            billHtml += '<div class="receipt-payment">';
+            billHtml += '<span>Payment Method:</span>';
+            billHtml += '<div class="receipt-payment-options">';
+            billHtml += '<label><input type="checkbox"> Cash</label>';
+            billHtml += '<label><input type="checkbox"> Online</label>';
+            billHtml += '<label><input type="checkbox"> QR</label>';
+            billHtml += '</div></div>';
+            billHtml += '<div class="receipt-served"><span>Served By: _______________</span></div>';
+            billHtml += '<div class="receipt-thankyou">Thank You! Visit Again ❤️</div>';
+            billHtml += '</div>';
+            
+            billHtml += '<div class="receipt-actions" style="margin-top: var(--space-4); display: flex; gap: var(--space-3);">';
+            billHtml += '<button class="btn btn-secondary" style="flex: 1;" onclick="this.closest(\'.bill-modal\').remove()">Close</button>';
+            billHtml += '<button class="btn btn-primary" style="flex: 1;" onclick="window.print()">Print Bill</button>';
+            billHtml += '</div>';
+            
+            billHtml += '</div></div>';
+            
+            document.body.insertAdjacentHTML('beforeend', billHtml);
+            lucide.createIcons();
+        }
+        
+        // Clear table confirmation
+        function confirmClearTable() {
+            if (currentItems.length === 0) {
+                showToast('Table is already empty', 'info');
+                return;
+            }
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+        
+        function clearTable() {
+            tableRef.remove().then(() => {
+                closeModal();
+                showToast('Table cleared', 'info');
+            });
+        }
+        
+        // Toast notification
+        function showToast(message, type) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            toast.textContent = message;
+            container.appendChild(toast);
+            
+            requestAnimationFrame(() => {
+                toast.classList.add('show');
+            });
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

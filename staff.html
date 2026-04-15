@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Staff Portal - Midnight Cafe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="staff.css">
+</head>
+<body>
+    <div class="container">
+        <div class="background">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+        </div>
+        
+        <div class="content staff-content">
+            <!-- Fixed Back Button -->
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <span>←</span> Back
+            </button>
+            
+            <div class="logo staff-logo">
+                <div class="logo-icon">🍳</div>
+                <h1 class="restaurant-name">Staff Portal</h1>
+                <p class="tagline">Select your role</p>
+            </div>
+            
+            <div class="button-container staff-options">
+                <a href="cook.html" class="animated-btn cook-btn">
+                    <span class="btn-icon">👨‍🍳</span>
+                    <div class="btn-content">
+                        <span class="btn-text">Cook</span>
+                        <span class="btn-description">View orders & manage kitchen</span>
+                    </div>
+                    <span class="btn-glow"></span>
+                </a>
+                
+                <a href="waiter.html" class="animated-btn waiter-btn">
+                    <span class="btn-icon">🛎️</span>
+                    <div class="btn-content">
+                        <span class="btn-text">Waiter</span>
+                        <span class="btn-description">Table calls & payments</span>
+                    </div>
+                    <span class="btn-glow"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

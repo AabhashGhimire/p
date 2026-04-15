@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Menu - Midnight Cafe</title>
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+        
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--space-4);
+        }
+        
+        .menu-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-6);
+            padding-top: var(--space-2);
+        }
+        
+        .back-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transform: translateX(-2px);
+        }
+        
+        .header-content {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .header-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .header-subtitle {
+            font-size: var(--text-sm);
+            color: var(--text-tertiary);
+        }
+        
+        .menu-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .menu-content {
+            padding: var(--space-5);
+        }
+        
+        .menu-category {
+            margin-bottom: var(--space-6);
+        }
+        
+        .menu-category:last-child {
+            margin-bottom: 0;
+        }
+        
+        .category-title {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--space-3);
+            padding-bottom: var(--space-2);
+            border-bottom: 2px solid var(--color-primary);
+            display: inline-block;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-2) 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-name {
+            color: var(--text-primary);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+        
+        .item-price {
+            color: var(--color-primary);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+        
+        .menu-footer {
+            padding: var(--space-5);
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .restaurant-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-2);
+        }
+        
+        .restaurant-info i {
+            width: 16px;
+            height: 16px;
+            color: var(--color-primary);
+        }
+        
+        .contact-info {
+            color: var(--text-tertiary);
+            font-size: var(--text-xs);
+        }
+        
+        .contact-info a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: var(--space-4);
+            background: linear-gradient(to top, var(--bg-primary) 0%, transparent 100%);
+            display: flex;
+            justify-content: center;
+        }
+        
+        .action-bar .btn {
+            box-shadow: var(--shadow-lg);
+        }
+        
+        @media (min-width: 640px) {
+            .action-bar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <!-- Header -->
+        <div class="menu-header">
+            <a href="customer.html" class="back-btn">
+                <i data-lucide="arrow-left"></i>
+            </a>
+            <div class="header-content">
+                <h1 class="header-title">Our Menu</h1>
+                <p class="header-subtitle">Midnight Cafe</p>
+            </div>
+            <div style="width: 44px;"></div>
+        </div>
+        
+        <!-- Menu Card -->
+        <div class="menu-card">
+            <div class="menu-content">
+                <!-- Beer -->
+                <div class="menu-category">
+                    <h2 class="category-title">BEER</h2>
+                    <div class="menu-item"><span class="item-name">Gorkha Strong Small</span><span class="item-price">Rs. 230</span></div>
+                    <div class="menu-item"><span class="item-name">Gorkha Strong</span><span class="item-price">Rs. 400</span></div>
+                    <div class="menu-item"><span class="item-name">Gorkha Strong Pre</span><span class="item-price">Rs. 550</span></div>
+                    <div class="menu-item"><span class="item-name">Tuborg</span><span class="item-price">Rs. 550</span></div>
+                    <div class="menu-item"><span class="item-name">Barahsinghe</span><span class="item-price">Rs. 550</span></div>
+                    <div class="menu-item"><span class="item-name">Carlsberg</span><span class="item-price">Rs. 600</span></div>
+                    <div class="menu-item"><span class="item-name">Apple Cider</span><span class="item-price">Rs. 240</span></div>
+                </div>
+
+                <!-- Hard Drinks -->
+                <div class="menu-category">
+                    <h2 class="category-title">HARD DRINKS</h2>
+                    <div class="menu-item" style="font-weight: 700; border-bottom: 2px solid var(--color-primary);"><span class="item-name">Item</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>Full</span><span>Half</span><span>Qtr</span><span>60ml</span></span></div>
+                    <div class="menu-item"><span class="item-name">Old Durbar (Black)</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>4440</span><span>2220</span><span>1110</span><span>555</span></span></div>
+                    <div class="menu-item"><span class="item-name">Old Durbar (Yellow)</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>4000</span><span>2000</span><span>1000</span><span>500</span></span></div>
+                    <div class="menu-item"><span class="item-name">8848</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>2800</span><span>1400</span><span>700</span><span>350</span></span></div>
+                    <div class="menu-item"><span class="item-name">Vodka Ruslan</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>2800</span><span>1400</span><span>700</span><span>350</span></span></div>
+                    <div class="menu-item"><span class="item-name">Golden Oak</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>1600</span><span>800</span><span>400</span><span>200</span></span></div>
+                    <div class="menu-item"><span class="item-name">Red Signature</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>2800</span><span>1400</span><span>700</span><span>350</span></span></div>
+                    <div class="menu-item"><span class="item-name">Green Signature</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>2800</span><span>1400</span><span>700</span><span>350</span></span></div>
+                    <div class="menu-item"><span class="item-name">Khukuri Rum</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>3000</span><span>1500</span><span>750</span><span>375</span></span></div>
+                    <div class="menu-item"><span class="item-name">Highlanders</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>1600</span><span>800</span><span>400</span><span>200</span></span></div>
+                    <div class="menu-item"><span class="item-name">Gorkha Guns</span><span class="item-price" style="display: flex; gap: var(--space-4);"><span>4400</span><span>2200</span><span>1100</span><span>550</span></span></div>
+                </div>
+
+                <!-- Noodles -->
+                <div class="menu-category">
+                    <h2 class="category-title">NOODLES</h2>
+                    <div class="menu-item"><span class="item-name">Veg Chowmein</span><span class="item-price">Rs. 110</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Chowmein</span><span class="item-price">Rs. 160</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Chowmein</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Chowmein</span><span class="item-price">Rs. 140</span></div>
+                    <div class="menu-item"><span class="item-name">Mix Chowmein</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Hakka Noodles</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Keema Noodles</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Schezwan Noodles</span><span class="item-price">Rs. 180</span></div>
+                </div>
+
+                <!-- Khaja Sets -->
+                <div class="menu-category">
+                    <h2 class="category-title">KHAJA SETS</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Khaja Set</span><span class="item-price">Rs. 280</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Khaja Set</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Mix Khaja Set</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Khaja Set</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Mutton Khaja Set</span><span class="item-price">Rs. 350</span></div>
+                    <div class="menu-item"><span class="item-name">Bhutan Khaja Set</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Pork Khaja Set</span><span class="item-price">Rs. 300</span></div>
+                </div>
+
+                <!-- Sekuwa -->
+                <div class="menu-category">
+                    <h2 class="category-title">SEKUWA</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Sekuwa</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Sekuwa</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Mutton Sekuwa</span><span class="item-price">Rs. 350</span></div>
+                    <div class="menu-item"><span class="item-name">Pork Sekuwa</span><span class="item-price">Rs. 220</span></div>
+                    <div class="menu-item"><span class="item-name">Wings Poleko</span><span class="item-price">Rs. 280</span></div>
+                    <div class="menu-item"><span class="item-name">Domistic Poleko</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Lasun Poleko</span><span class="item-price">Rs. 100</span></div>
+                </div>
+
+                <!-- Veg Items -->
+                <div class="menu-category">
+                    <h2 class="category-title">VEG ITEMS</h2>
+                    <div class="menu-item"><span class="item-name">French Fry</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Aalu Sadako</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Aalu Jira</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Mustan Aalu</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Bhatmas Sadako</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Peanuts Sadako</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Wai-Wai Sadako</span><span class="item-price">Rs. 100</span></div>
+                    <div class="menu-item"><span class="item-name">Paneer Sadako</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Soyabean Choila</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Paneer Chilli</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Mushroom Chilli</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Pakauda</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Mushroom Pakauda</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Gedagudi Sadako</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Mixed Veg Saute</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Sweet Corn Sadako</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">French Fry Chilli</span><span class="item-price">Rs. 200</span></div>
+                </div>
+
+                <!-- Katti Roll -->
+                <div class="menu-category">
+                    <h2 class="category-title">KATTI ROLL</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Katti Roll</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Katti Roll</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Paneer Katti Roll</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Katti Roll</span><span class="item-price">Rs. 150</span></div>
+                </div>
+
+                <!-- Burger -->
+                <div class="menu-category">
+                    <h2 class="category-title">BURGER</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Burger</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Burger</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Cheese Burger</span><span class="item-price">Rs. 220</span></div>
+                </div>
+
+                <!-- Pizza -->
+                <div class="menu-category">
+                    <h2 class="category-title">PIZZA</h2>
+                    <div class="menu-item"><span class="item-name">Cheese Pizza</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Pizza</span><span class="item-price">Rs. 350</span></div>
+                    <div class="menu-item"><span class="item-name">Mixed Pizza</span><span class="item-price">Rs. 400</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Pizza</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Paneer Pizza</span><span class="item-price">Rs. 300</span></div>
+                </div>
+
+                <!-- Sandwich -->
+                <div class="menu-category">
+                    <h2 class="category-title">SANDWICH</h2>
+                    <div class="menu-item"><span class="item-name">Veg Sandwich</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Sandwich</span><span class="item-price">Rs. 220</span></div>
+                    <div class="menu-item"><span class="item-name">Paneer Sandwich</span><span class="item-price">Rs. 220</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Sandwich</span><span class="item-price">Rs. 190</span></div>
+                    <div class="menu-item"><span class="item-name">Mixed Sandwich</span><span class="item-price">Rs. 250</span></div>
+                </div>
+
+                <!-- Fried Rice -->
+                <div class="menu-category">
+                    <h2 class="category-title">FRIED RICE</h2>
+                    <div class="menu-item"><span class="item-name">Veg Fried Rice</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Fried Rice</span><span class="item-price">Rs. 190</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Fried Rice</span><span class="item-price">Rs. 210</span></div>
+                    <div class="menu-item"><span class="item-name">Mixed Fried Rice</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Fried Rice</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Mushroom Fried Rice</span><span class="item-price">Rs. 220</span></div>
+                    <div class="menu-item"><span class="item-name">Jira Fried Rice</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Season Fried Rice</span><span class="item-price">Rs. 280</span></div>
+                </div>
+
+                <!-- Thukpa -->
+                <div class="menu-category">
+                    <h2 class="category-title">THUKPA</h2>
+                    <div class="menu-item"><span class="item-name">Veg Thukpa</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Thukpa</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Thukpa</span><span class="item-price">Rs. 190</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Thukpa</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Mixed Thukpa</span><span class="item-price">Rs. 250</span></div>
+                </div>
+
+                <!-- Chopsuey -->
+                <div class="menu-category">
+                    <h2 class="category-title">CHOPSUEY</h2>
+                    <div class="menu-item"><span class="item-name">Chinese Chicken Chopsuey</span><span class="item-price">Rs. 350</span></div>
+                    <div class="menu-item"><span class="item-name">American Chicken Chopsuey</span><span class="item-price">Rs. 350</span></div>
+                    <div class="menu-item"><span class="item-name">American Veg Chopsuey</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Chinese Veg Chopsuey</span><span class="item-price">Rs. 300</span></div>
+                </div>
+
+                <!-- Soup -->
+                <div class="menu-category">
+                    <h2 class="category-title">SOUP</h2>
+                    <div class="menu-item"><span class="item-name">Veg Soup</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Soup</span><span class="item-price">Rs. 200</span></div>
+                    <div class="menu-item"><span class="item-name">Mushroom Soup</span><span class="item-price">Rs. 210</span></div>
+                    <div class="menu-item"><span class="item-name">Hot and Soup</span><span class="item-price">Rs. 230</span></div>
+                </div>
+
+                <!-- Biryani -->
+                <div class="menu-category">
+                    <h2 class="category-title">BIRYANI</h2>
+                    <div class="menu-item"><span class="item-name">Veg Biryani</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Biryani</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Biryani</span><span class="item-price">Rs. 270</span></div>
+                </div>
+
+                <!-- Sausage -->
+                <div class="menu-category">
+                    <h2 class="category-title">SAUSAGE</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Sausage</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Sausage</span><span class="item-price">Rs. 250</span></div>
+                </div>
+
+                <!-- Corn Dog -->
+                <div class="menu-category">
+                    <h2 class="category-title">CORN DOG</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Corn Dog</span><span class="item-price">Rs. 110</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Corn Dog</span><span class="item-price">Rs. 250</span></div>
+                </div>
+
+                <!-- Special Dish -->
+                <div class="menu-category">
+                    <h2 class="category-title">SPECIAL DISH</h2>
+                    <div class="menu-item"><span class="item-name">Special Combo Set</span><span class="item-price">Rs. 900</span></div>
+                    <div class="menu-item"><span class="item-name">Family Combo Set</span><span class="item-price">Rs. 1200</span></div>
+                </div>
+
+                <!-- Chicken Items -->
+                <div class="menu-category">
+                    <h2 class="category-title">CHICKEN ITEMS</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Chilli</span><span class="item-price">Rs. 350</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Roast</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Lollipop</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Drumstick</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Wings</span><span class="item-price">Rs. 280</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Hot Wings</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Black Pepper Chicken</span><span class="item-price">Rs. 290</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken 65</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Choila</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Kurkure</span><span class="item-price">Rs. 280</span></div>
+                    <div class="menu-item"><span class="item-name">Krispy Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Singapore Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Manchurian Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Demi Chicken</span><span class="item-price">Rs. 320</span></div>
+                    <div class="menu-item"><span class="item-name">Tawa Chicken</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Sesame Grilled Chicken</span><span class="item-price">Rs. 300</span></div>
+                </div>
+
+                <!-- Parotha -->
+                <div class="menu-category">
+                    <h2 class="category-title">PAROTHA</h2>
+                    <div class="menu-item"><span class="item-name">Aalu Parotha</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Paneer Parotha</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Parotha</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Parotha</span><span class="item-price">Rs. 180</span></div>
+                </div>
+
+                <!-- Refresher -->
+                <div class="menu-category">
+                    <h2 class="category-title">REFRESHER</h2>
+                    <div class="menu-item"><span class="item-name">Lemon Soda</span><span class="item-price">Rs. 30</span></div>
+                    <div class="menu-item"><span class="item-name">Americano Double</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Americano Single</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Cappuccino</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Virgin Mojito</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Strawberry Mojito</span><span class="item-price">Rs. 300</span></div>
+                    <div class="menu-item"><span class="item-name">Blue Lagoon</span><span class="item-price">Rs. 300</span></div>
+                </div>
+
+                <!-- Hot Beverage -->
+                <div class="menu-category">
+                    <h2 class="category-title">HOT BEVERAGE</h2>
+                    <div class="menu-item"><span class="item-name">Black Tea</span><span class="item-price">Rs. 20</span></div>
+                    <div class="menu-item"><span class="item-name">Lemon Tea</span><span class="item-price">Rs. 30</span></div>
+                    <div class="menu-item"><span class="item-name">Milk Tea</span><span class="item-price">Rs. 30</span></div>
+                    <div class="menu-item"><span class="item-name">Hot Lemon</span><span class="item-price">Rs. 50</span></div>
+                    <div class="menu-item"><span class="item-name">Hot Lemon With Honey</span><span class="item-price">Rs. 80</span></div>
+                    <div class="menu-item"><span class="item-name">Black Coffee</span><span class="item-price">Rs. 80</span></div>
+                    <div class="menu-item"><span class="item-name">Milk Coffee</span><span class="item-price">Rs. 100</span></div>
+                </div>
+
+                <!-- Cold Drinks -->
+                <div class="menu-category">
+                    <h2 class="category-title">COLD DRINKS</h2>
+                    <div class="menu-item"><span class="item-name">Fanta</span><span class="item-price">Rs. 65</span></div>
+                    <div class="menu-item"><span class="item-name">Sprite</span><span class="item-price">Rs. 65</span></div>
+                    <div class="menu-item"><span class="item-name">Coke</span><span class="item-price">Rs. 65</span></div>
+                    <div class="menu-item"><span class="item-name">Masala Sprite</span><span class="item-price">Rs. 100</span></div>
+                    <div class="menu-item"><span class="item-name">Fruity</span><span class="item-price">Rs. 35</span></div>
+                    <div class="menu-item"><span class="item-name">Litchi Juice</span><span class="item-price">Rs. 40</span></div>
+                    <div class="menu-item"><span class="item-name">Red Blue</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Water</span><span class="item-price">Rs. 35</span></div>
+                </div>
+
+                <!-- Juice -->
+                <div class="menu-category">
+                    <h2 class="category-title">JUICE</h2>
+                    <div class="menu-item"><span class="item-name">Pinnaaple Lassi</span><span class="item-price">Rs. 80</span></div>
+                    <div class="menu-item"><span class="item-name">Banana Lassi</span><span class="item-price">Rs. 100</span></div>
+                    <div class="menu-item"><span class="item-name">Watermelon Juice</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Mix Fruit Juice</span><span class="item-price">Rs. 300</span></div>
+                </div>
+
+                <!-- Omlet -->
+                <div class="menu-category">
+                    <h2 class="category-title">OMLET</h2>
+                    <div class="menu-item"><span class="item-name">Plain Omlet</span><span class="item-price">Rs. 100</span></div>
+                    <div class="menu-item"><span class="item-name">Masala Omlet</span><span class="item-price">Rs. 140</span></div>
+                    <div class="menu-item"><span class="item-name">Poached (Half Fry)</span><span class="item-price">Rs. 100</span></div>
+                </div>
+
+                <!-- Maggie -->
+                <div class="menu-category">
+                    <h2 class="category-title">MAGGI</h2>
+                    <div class="menu-item"><span class="item-name">Plain Maggi Masala</span><span class="item-price">Rs. 110</span></div>
+                    <div class="menu-item"><span class="item-name">Masala Maggi</span><span class="item-price">Rs. 140</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Maggi Masala</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Maggi Masala</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Cheese Maggi Masala</span><span class="item-price">Rs. 220</span></div>
+                    <div class="menu-item"><span class="item-name">Butter Maggi Masala</span><span class="item-price">Rs. 180</span></div>
+                    <div class="menu-item"><span class="item-name">Egg Maggi Masala</span><span class="item-price">Rs. 160</span></div>
+                    <div class="menu-item"><span class="item-name">Mixed Maggi Masala</span><span class="item-price">Rs. 250</span></div>
+                    <div class="menu-item"><span class="item-name">Mushroom Maggi</span><span class="item-price">Rs. 200</span></div>
+                </div>
+
+                <!-- Sizzler -->
+                <div class="menu-category">
+                    <h2 class="category-title">SIZZLER</h2>
+                    <div class="menu-item"><span class="item-name">Veg Sizzler</span><span class="item-price">Rs. 400</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Sizzler</span><span class="item-price">Rs. 650</span></div>
+                </div>
+
+                <!-- Momo -->
+                <div class="menu-category">
+                    <h2 class="category-title">MOMO</h2>
+                    <div class="menu-item"><span class="item-name">Chicken Momo (Fry)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Momo (Steam)</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Momo (Kothy)</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Momo (C. Momo)</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Chicken Momo (Jhol)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Momo (Fry)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Momo (Steam)</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Momo (Kothy)</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Momo (C. Momo)</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Buff Momo (Jhol)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Momo (Fry)</span><span class="item-price">Rs. 130</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Momo (Steam)</span><span class="item-price">Rs. 120</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Momo (Kothy)</span><span class="item-price">Rs. 150</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Momo (C. Momo)</span><span class="item-price">Rs. 170</span></div>
+                    <div class="menu-item"><span class="item-name">Veg Momo (Jhol)</span><span class="item-price">Rs. 130</span></div>
+                </div>
+            </div>
+            <div class="menu-footer">
+                <div class="restaurant-info">
+                    <i data-lucide="utensils-crossed"></i>
+                    <span>Midnight Cafe</span>
+                </div>
+                <div class="contact-info">
+                    <span>Free Home Delivery (5 to 11)</span>
+                    <span style="margin: 0 var(--space-2);">|</span>
+                    <span>Ph: 9864222915</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Mobile Action Bar -->
+    <div class="action-bar">
+        <a href="customer.html" class="btn btn-primary">
+            <i data-lucide="arrow-left" style="width: 18px; height: 18px;"></i>
+            Back to Home
+        </a>
+    </div>
+    
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

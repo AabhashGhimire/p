@@ -1,0 +1,215 @@
+/* Customer Portal Specific Styles - Mobile First */
+
+/* Override body overflow for this page */
+body {
+    overflow: auto !important;
+}
+
+/* Content Layout */
+.customer-content {
+    padding-top: 70px;
+    padding-left: 15px;
+    padding-right: 15px;
+    padding-bottom: 30px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.customer-logo {
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+}
+
+.customer-logo .restaurant-name {
+    font-size: 1.8rem;
+}
+
+.customer-logo .tagline {
+    font-size: 0.9rem;
+}
+
+/* Back Button - Fixed Position */
+.back-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transform: translateX(-3px);
+}
+
+.back-btn span {
+    font-size: 1.1rem;
+}
+
+/* Customer Options Buttons */
+.customer-options {
+    flex-direction: column;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    flex: 1;
+    justify-content: center;
+}
+
+.customer-options .animated-btn {
+    flex-direction: row;
+    width: 100%;
+    min-width: unset;
+    padding: 1rem 1.2rem;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 0.8rem;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.customer-options .btn-icon {
+    font-size: 1.8rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.btn-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.customer-options .btn-text {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    line-height: 1.2;
+}
+
+.btn-description {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+}
+
+.customer-options .animated-btn:hover .btn-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* Menu Button - Orange/Gold */
+.menu-btn {
+    border-color: rgba(255, 165, 0, 0.3);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+.menu-btn:hover {
+    box-shadow: 0 15px 30px rgba(255, 165, 0, 0.4),
+                0 0 40px rgba(255, 165, 0, 0.2);
+}
+
+.menu-btn .btn-glow {
+    background: radial-gradient(circle, rgba(255, 165, 0, 0.6) 0%, transparent 70%);
+}
+
+/* Call Waiter Button - Cyan/Blue */
+.call-waiter-btn {
+    border-color: rgba(0, 200, 255, 0.3);
+}
+
+.call-waiter-btn:hover {
+    box-shadow: 0 15px 30px rgba(0, 200, 255, 0.4),
+                0 0 40px rgba(0, 200, 255, 0.2);
+}
+
+.call-waiter-btn .btn-glow {
+    background: radial-gradient(circle, rgba(0, 200, 255, 0.6) 0%, transparent 70%);
+}
+
+/* QR Payment Button - Green */
+.qr-payment-btn {
+    border-color: rgba(0, 255, 136, 0.3);
+}
+
+.qr-payment-btn:hover {
+    box-shadow: 0 15px 30px rgba(0, 255, 136, 0.4),
+                0 0 40px rgba(0, 255, 136, 0.2);
+}
+
+.qr-payment-btn .btn-glow {
+    background: radial-gradient(circle, rgba(0, 255, 136, 0.6) 0%, transparent 70%);
+}
+
+/* Tablet Styles */
+@media (min-width: 768px) {
+    .customer-content {
+        padding-top: 100px;
+    }
+    
+    .back-btn {
+        top: 20px;
+        left: 20px;
+        padding: 12px 22px;
+        font-size: 1rem;
+    }
+    
+    .customer-logo .restaurant-name {
+        font-size: 2.2rem;
+    }
+    
+    .customer-options {
+        gap: 1.5rem;
+        max-width: 450px;
+    }
+    
+    .customer-options .animated-btn {
+        padding: 1.5rem 2rem;
+    }
+    
+    .customer-options .btn-icon {
+        font-size: 2.8rem;
+        min-width: 60px;
+    }
+    
+    .customer-options .btn-text {
+        font-size: 1.4rem;
+    }
+    
+    .btn-description {
+        font-size: 0.9rem;
+    }
+}
+
+/* Desktop Styles */
+@media (min-width: 1024px) {
+    .customer-options {
+        max-width: 500px;
+    }
+    
+    .customer-options .animated-btn {
+        padding: 1.8rem 2.5rem;
+    }
+}

@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Owner Dashboard - Midnight Cafe</title>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Design System -->
+    <link rel="stylesheet" href="design-system.css">
+    
+    <style>
+        /* Login Overlay */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-4);
+            z-index: 1000;
+        }
+        
+        .login-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+        
+        .login-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--color-primary), #8B5CF6);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            color: white;
+        }
+        
+        .login-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .login-subtitle {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+        
+        .login-form {
+            margin-bottom: var(--space-6);
+        }
+        
+        .password-input-wrapper {
+            position: relative;
+        }
+        
+        .password-input-wrapper .form-input {
+            padding-right: 44px;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: var(--space-3);
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: var(--space-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .toggle-password:hover {
+            color: var(--text-primary);
+        }
+        
+        .login-btn {
+            width: 100%;
+            margin-top: var(--space-4);
+            padding: var(--space-4);
+            font-size: var(--text-base);
+            font-weight: 600;
+        }
+        
+        .login-error {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-2);
+            margin-top: var(--space-4);
+            padding: var(--space-3);
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: var(--radius-lg);
+            color: var(--color-error);
+            font-size: var(--text-sm);
+        }
+        
+        .login-footer {
+            text-align: center;
+        }
+        
+        .back-link {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-2);
+            transition: color var(--transition-fast);
+        }
+        
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .owner-page {
+            min-height: 100vh;
+            background: var(--bg-primary);
+            padding-bottom: var(--space-8);
+        }
+        
+        /* Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-surface);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+        }
+        
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .back-btn:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .header-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .live-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            padding: var(--space-2) var(--space-3);
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--color-success);
+        }
+        
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Main Content */
+        .dashboard-content {
+            padding: var(--space-4);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-6);
+        }
+        
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--space-4);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-3);
+        }
+        
+        .stat-icon.sales { background: rgba(99, 102, 241, 0.1); color: var(--color-primary); }
+        .stat-icon.orders { background: rgba(34, 197, 94, 0.1); color: var(--color-success); }
+        .stat-icon.avg { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+        .stat-icon.peak { background: rgba(239, 68, 68, 0.1); color: var(--color-error); }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .stat-label {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+        
+        /* Section Cards */
+        .section-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--space-5);
+            margin-bottom: var(--space-4);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        
+        .section-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+        
+        .section-title i {
+            width: 20px;
+            height: 20px;
+            color: var(--color-primary);
+        }
+        
+        /* Best/Worst Sellers */
+        .item-ranking {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-3);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .ranking-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: var(--text-sm);
+            flex-shrink: 0;
+        }
+        
+        .ranking-badge.best { background: rgba(34, 197, 94, 0.2); color: var(--color-success); }
+        .ranking-badge.worst { background: rgba(239, 68, 68, 0.2); color: var(--color-error); }
+        
+        .ranking-info {
+            flex: 1;
+        }
+        
+        .ranking-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .ranking-stats {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+        
+        .ranking-sales {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        
+        /* Menu Intelligence */
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .menu-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-3);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+        }
+        
+        .menu-item-info {
+            flex: 1;
+        }
+        
+        .menu-item-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .menu-item-meta {
+            display: flex;
+            gap: var(--space-3);
+            font-size: var(--text-xs);
+            color: var(--text-secondary);
+        }
+        
+        .menu-item-actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+        
+        .action-btn {
+            padding: var(--space-2) var(--space-3);
+            border-radius: var(--radius-md);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all var(--transition-fast);
+        }
+        
+        .action-btn.remove {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-error);
+        }
+        
+        .action-btn.remove:hover {
+            background: var(--color-error);
+            color: white;
+        }
+        
+        .action-btn.increase {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--color-success);
+        }
+        
+        .action-btn.increase:hover {
+            background: var(--color-success);
+            color: white;
+        }
+        
+        /* Alerts */
+        .alerts-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+        
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            padding: var(--space-4);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid;
+        }
+        
+        .alert-item.warning {
+            border-color: var(--color-warning);
+            background: rgba(245, 158, 11, 0.05);
+        }
+        
+        .alert-item.danger {
+            border-color: var(--color-error);
+            background: rgba(239, 68, 68, 0.05);
+        }
+        
+        .alert-item.info {
+            border-color: var(--color-primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        .alert-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .alert-item.warning .alert-icon { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
+        .alert-item.danger .alert-icon { background: rgba(239, 68, 68, 0.1); color: var(--color-error); }
+        .alert-item.info .alert-icon { background: rgba(99, 102, 241, 0.1); color: var(--color-primary); }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .alert-message {
+            font-size: var(--text-sm);
+            color: var(--text-secondary);
+        }
+        
+        .alert-time {
+            font-size: var(--text-xs);
+            color: var(--text-muted);
+        }
+        
+        /* Chart Placeholder */
+        .chart-container {
+            height: 220px;
+            padding: var(--space-4);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-4);
+        }
+        
+        .chart-label {
+            font-size: var(--text-xs);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .chart-peak-indicator {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            font-size: var(--text-xs);
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+        
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: var(--space-2);
+            flex: 1;
+            padding-bottom: var(--space-2);
+        }
+        
+        .chart-bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            gap: var(--space-2);
+        }
+        
+        .chart-bar {
+            width: 100%;
+            max-width: 40px;
+            background: linear-gradient(to top, var(--color-primary), #8B5CF6);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 4px;
+        }
+        
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+        
+        .chart-bar.peak {
+            background: linear-gradient(to top, var(--color-success), #22C55E);
+            box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+        }
+        
+        .chart-bar-value {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--text-primary);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .chart-bar-wrapper:hover .chart-bar-value {
+            opacity: 1;
+        }
+        
+        .chart-hour {
+            font-size: var(--text-xs);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .chart-empty {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            font-size: var(--text-sm);
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-8);
+            color: var(--text-muted);
+        }
+        
+        .empty-state i {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--space-4);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">
+                    <i data-lucide="shield" style="width: 32px; height: 32px;"></i>
+                </div>
+                <h2 class="login-title">Owner Access</h2>
+                <p class="login-subtitle">Enter credentials to access dashboard</p>
+            </div>
+            <div class="login-form">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" id="loginUsername" class="form-input" placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Enter password">
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary login-btn" onclick="login()">
+                    <i data-lucide="log-in" style="width: 18px; height: 18px; margin-right: var(--space-2);"></i>
+                    Access Dashboard
+                </button>
+                <div id="loginError" class="login-error" style="display: none;">
+                    <i data-lucide="alert-circle" style="width: 16px; height: 16px;"></i>
+                    <span>Invalid credentials</span>
+                </div>
+            </div>
+            <div class="login-footer">
+                <button class="back-link" onclick="location.href='index.html'">
+                    <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+                    Back to Home
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="owner-page" id="ownerDashboard" style="display: none;">
+        <!-- Header -->
+        <header class="page-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="location.href='index.html'">
+                    <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+                </button>
+                <h1 class="header-title">Owner Dashboard</h1>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span>LIVE</span>
+                </div>
+                <button class="back-btn" onclick="logout()" title="Logout">
+                    <i data-lucide="log-out" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Dashboard Content -->
+        <main class="dashboard-content">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon sales">
+                        <i data-lucide="dollar-sign" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value" id="todaySales">Rs. 0</div>
+                    <div class="stat-label">Today's Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orders">
+                        <i data-lucide="shopping-bag" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value" id="ordersCount">0</div>
+                    <div class="stat-label">Orders</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon avg">
+                        <i data-lucide="calculator" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value" id="avgOrder">Rs. 0</div>
+                    <div class="stat-label">Avg Order</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon peak">
+                        <i data-lucide="clock" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <div class="stat-value" id="peakHour">--</div>
+                    <div class="stat-label">Peak Hour</div>
+                </div>
+            </div>
+            
+            <!-- Best & Worst Sellers -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="trophy"></i>
+                        Sales Intelligence
+                    </h2>
+                </div>
+                <div class="item-ranking" id="salesRanking">
+                    <div class="ranking-item">
+                        <div class="ranking-badge best">🔥</div>
+                        <div class="ranking-info">
+                            <div class="ranking-name" id="bestSeller">Loading...</div>
+                            <div class="ranking-stats">Best selling item today</div>
+                        </div>
+                        <div class="ranking-sales" id="bestSales">0 sold</div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="ranking-badge worst">❌</div>
+                        <div class="ranking-info">
+                            <div class="ranking-name" id="worstSeller">Loading...</div>
+                            <div class="ranking-stats">Least selling item</div>
+                        </div>
+                        <div class="ranking-sales" id="worstSales">0 sold</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Peak Hours Chart -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="bar-chart-2"></i>
+                        Peak Hours
+                    </h2>
+                </div>
+                <div class="chart-container" id="peakHoursChart">
+                    <div class="chart-empty">Loading sales data...</div>
+                </div>
+            </div>
+            
+            <!-- Smart Alerts -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="bell"></i>
+                        Smart Alerts
+                    </h2>
+                </div>
+                <div class="alerts-list" id="smartAlerts">
+                    <!-- Dynamic alerts -->
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-database-compat.js"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAopdBP1iK8oo9Cf3kOlGExQdf-vKJIGXI",
+            authDomain: "cafe-cdb7c.firebaseapp.com",
+            databaseURL: "https://cafe-cdb7c-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cafe-cdb7c",
+            storageBucket: "cafe-cdb7c.firebasestorage.app",
+            messagingSenderId: "841540384612",
+            appId: "1:841540384612:web:e74574ea439c3796886c71"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        
+        // Sample menu items for analysis
+        const menuItems = [
+            { name: 'Wonderland Special Khaja', price: 150 },
+            { name: 'Nepali Khana Set', price: 250 },
+            { name: 'Breakfast Combo', price: 180 },
+            { name: 'Tea', price: 30 },
+            { name: 'Coffee', price: 50 },
+            { name: 'Momo', price: 120 },
+            { name: 'Chowmein', price: 100 },
+            { name: 'Fried Rice', price: 130 }
+        ];
+        
+        // Load dashboard data
+        function loadDashboard() {
+            const ordersRef = db.ref('orders');
+            const tablesRef = db.ref('tables');
+            
+            // Get today's start timestamp
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayStart = today.getTime();
+            
+            ordersRef.on('value', (snapshot) => {
+                const orders = snapshot.val();
+                if (!orders) {
+                    updateDashboard({ sales: 0, count: 0, items: {} });
+                    return;
+                }
+                
+                let todaySales = 0;
+                let todayOrders = 0;
+                let itemCounts = {};
+                let hourlySales = {};
+                
+                Object.values(orders).forEach(order => {
+                    if (order.timestamp >= todayStart) {
+                        todayOrders++;
+                        
+                        // Calculate sales from items
+                        if (order.items) {
+                            order.items.forEach(item => {
+                                const revenue = (item.price || 0) * (item.qty || 1);
+                                todaySales += revenue;
+                                
+                                // Count items
+                                itemCounts[item.name] = (itemCounts[item.name] || 0) + (item.qty || 1);
+                                
+                                // Hourly data
+                                const hour = new Date(order.timestamp).getHours();
+                                hourlySales[hour] = (hourlySales[hour] || 0) + revenue;
+                            });
+                        }
+                    }
+                });
+                
+                updateDashboard({
+                    sales: todaySales,
+                    count: todayOrders,
+                    items: itemCounts,
+                    hourly: hourlySales
+                });
+            });
+        }
+        
+        function updateDashboard(data) {
+            // Update stats
+            document.getElementById('todaySales').textContent = 'Rs. ' + data.sales.toLocaleString();
+            document.getElementById('ordersCount').textContent = data.count;
+            document.getElementById('avgOrder').textContent = 'Rs. ' + (data.count > 0 ? Math.round(data.sales / data.count) : 0);
+            
+            // Find peak hour
+            let peakHour = '--';
+            let maxSales = 0;
+            if (data.hourly) {
+                Object.entries(data.hourly).forEach(([hour, sales]) => {
+                    if (sales > maxSales) {
+                        maxSales = sales;
+                        peakHour = hour + ':00';
+                    }
+                });
+            }
+            document.getElementById('peakHour').textContent = peakHour;
+            
+            // Best and worst sellers
+            if (Object.keys(data.items).length > 0) {
+                const sorted = Object.entries(data.items).sort((a, b) => b[1] - a[1]);
+                document.getElementById('bestSeller').textContent = sorted[0][0];
+                document.getElementById('bestSales').textContent = sorted[0][1] + ' sold';
+                document.getElementById('worstSeller').textContent = sorted[sorted.length - 1][0];
+                document.getElementById('worstSales').textContent = sorted[sorted.length - 1][1] + ' sold';
+                
+                // Generate menu intelligence
+                generateMenuIntelligence(sorted, data.items);
+            } else {
+                document.getElementById('bestSeller').textContent = 'No sales yet';
+                document.getElementById('worstSeller').textContent = 'No sales yet';
+            }
+            
+            // Generate alerts
+            generateAlerts(data);
+            
+            // Render peak hours chart
+            renderPeakHoursChart(data.hourly);
+        }
+        
+        // Render Peak Hours Bar Chart
+        function renderPeakHoursChart(hourlyData) {
+            const chartContainer = document.getElementById('peakHoursChart');
+            if (!chartContainer) return;
+            
+            // Clear any existing content first
+            chartContainer.innerHTML = '';
+            
+            if (!hourlyData || Object.keys(hourlyData).length === 0) {
+                chartContainer.innerHTML = '<div class="chart-empty">No sales data yet today</div>';
+                return;
+            }
+            
+            // Get business hours (8 AM to 10 PM)
+            const businessHours = [];
+            for (let i = 8; i <= 22; i++) {
+                businessHours.push(i);
+            }
+            
+            // Find max sales for scaling
+            const maxSales = Math.max(...Object.values(hourlyData), 1);
+            
+            // Find peak hour
+            let peakHour = 8;
+            let peakSales = 0;
+            Object.entries(hourlyData).forEach(([hour, sales]) => {
+                if (sales > peakSales) {
+                    peakSales = sales;
+                    peakHour = parseInt(hour);
+                }
+            });
+            
+            // Build chart HTML
+            let barsHtml = '';
+            businessHours.forEach(hour => {
+                const sales = hourlyData[hour] || 0;
+                const percentage = (sales / maxSales) * 100;
+                const isPeak = hour === peakHour;
+                const hourLabel = hour <= 12 ? `${hour}AM` : `${hour - 12}PM`;
+                
+                barsHtml += `
+                    <div class="chart-bar-wrapper">
+                        <div class="chart-bar ${isPeak ? 'peak' : ''}" style="height: ${Math.max(percentage, 4)}%;">
+                            <div class="chart-bar-value">Rs. ${sales.toLocaleString()}</div>
+                        </div>
+                        <div class="chart-hour">${hourLabel}</div>
+                    </div>
+                `;
+            });
+            
+            chartContainer.innerHTML = `
+                <div class="chart-header">
+                    <span class="chart-label">Sales by Hour</span>
+                    <div class="chart-peak-indicator">
+                        <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+                        <span>Peak: ${peakHour <= 12 ? peakHour + 'AM' : (peakHour - 12) + 'PM'}</span>
+                    </div>
+                </div>
+                <div class="chart-bars">
+                    ${barsHtml}
+                </div>
+            `;
+            
+            lucide.createIcons();
+        }
+        
+        function generateMenuIntelligence(sorted, items) {
+            const container = document.getElementById('menuIntelligence');
+            let html = '';
+            
+            // Low performers (bottom 3)
+            const lowPerformers = sorted.slice(-3).reverse();
+            lowPerformers.forEach(([name, count]) => {
+                const menuItem = menuItems.find(m => m.name === name);
+                const profit = menuItem ? menuItem.price * count * 0.4 : 0; // Assume 40% profit margin
+                
+                html += `
+                    <div class="menu-item-row">
+                        <div class="menu-item-info">
+                            <div class="menu-item-name">${name}</div>
+                            <div class="menu-item-meta">
+                                <span>${count} sold today</span>
+                                <span>•</span>
+                                <span>Profit: Rs. ${Math.round(profit)}</span>
+                            </div>
+                        </div>
+                        <div class="menu-item-actions">
+                            <button class="action-btn remove" onclick="suggestRemove('${name}')">Remove</button>
+                            <button class="action-btn increase" onclick="suggestIncrease('${name}')">+Rs.10</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html || '<div class="empty-state">No data available</div>';
+        }
+        
+        function generateAlerts(data) {
+            const container = document.getElementById('smartAlerts');
+            let alerts = [];
+            
+            // Sales dropped alert
+            if (data.count === 0) {
+                alerts.push({
+                    type: 'warning',
+                    icon: 'alert-triangle',
+                    title: 'No sales today',
+                    message: 'Sales have not started yet. Check staff readiness.',
+                    time: 'Just now'
+                });
+            }
+            
+            // Peak time alert
+            const currentHour = new Date().getHours();
+            if (currentHour >= 12 && currentHour <= 14) {
+                alerts.push({
+                    type: 'info',
+                    icon: 'flame',
+                    title: 'Peak time starting',
+                    message: 'Lunch rush expected. Ensure all tables are ready.',
+                    time: 'Now'
+                });
+            }
+            
+            // Low stock warning (simulated based on sales)
+            if (data.count > 20) {
+                alerts.push({
+                    type: 'danger',
+                    icon: 'package',
+                    title: 'High volume alert',
+                    message: 'Many orders today. Check ingredient stock levels.',
+                    time: 'Now'
+                });
+            }
+            
+            // Render alerts
+            let html = '';
+            alerts.forEach(alert => {
+                html += `
+                    <div class="alert-item ${alert.type}">
+                        <div class="alert-icon">
+                            <i data-lucide="${alert.icon}" style="width: 20px; height: 20px;"></i>
+                        </div>
+                        <div class="alert-content">
+                            <div class="alert-title">${alert.title}</div>
+                            <div class="alert-message">${alert.message}</div>
+                        </div>
+                        <div class="alert-time">${alert.time}</div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html || '<div class="empty-state"><i data-lucide="check-circle"></i><p>All good! No alerts.</p></div>';
+            lucide.createIcons();
+        }
+        
+        function suggestRemove(itemName) {
+            alert(`💡 Suggestion: Consider removing "${itemName}" from the menu due to low sales.`);
+        }
+        
+        function suggestIncrease(itemName) {
+            alert(`💡 Suggestion: Increase price of "${itemName}" by Rs. 10 to improve profit margins.`);
+        }
+        
+        // Owner Login Credentials (In production, use Firebase Auth)
+        const OWNER_CREDENTIALS = {
+            username: 'owner',
+            password: 'savory2024'
+        };
+        
+        // Check if already logged in
+        function checkLoginStatus() {
+            const isLoggedIn = sessionStorage.getItem('ownerLoggedIn');
+            if (isLoggedIn === 'true') {
+                showDashboard();
+            }
+        }
+        
+        // Login function
+        function login() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (username === OWNER_CREDENTIALS.username && password === OWNER_CREDENTIALS.password) {
+                sessionStorage.setItem('ownerLoggedIn', 'true');
+                showDashboard();
+            } else {
+                document.getElementById('loginError').style.display = 'flex';
+                lucide.createIcons();
+            }
+        }
+        
+        // Show dashboard
+        function showDashboard() {
+            document.getElementById('loginOverlay').style.display = 'none';
+            document.getElementById('ownerDashboard').style.display = 'block';
+            lucide.createIcons();
+        }
+        
+        // Toggle password visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('loginPassword');
+            const toggleBtn = document.querySelector('.toggle-password i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleBtn.setAttribute('data-lucide', 'eye-off');
+            } else {
+                passwordInput.type = 'password';
+                toggleBtn.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+        
+        // Logout function
+        function logout() {
+            sessionStorage.removeItem('ownerLoggedIn');
+            location.reload();
+        }
+        
+        // Allow Enter key to login
+        document.getElementById('loginPassword')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+        
+        document.getElementById('loginUsername')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('loginPassword').focus();
+            }
+        });
+        
+        // Initialize
+        checkLoginStatus();
+        loadDashboard();
+    </script>
+</body>
+</html>

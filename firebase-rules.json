@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": "auth != null",
+    ".write": "auth != null",
+    
+    "orders": {
+      ".indexOn": ["status", "tableNumber", "timestamp"],
+      "$orderId": {
+        ".validate": "newData.hasChildren(['tableNumber', 'items', 'status', 'timestamp'])"
+      }
+    },
+    
+    "tables": {
+      "$tableId": {
+        ".validate": "newData.hasChildren(['items', 'expiresAt']) || newData.val() == null",
+        "items": {
+          "$itemId": {
+            ".validate": "newData.hasChildren(['name', 'price', 'qty', 'addedAt'])"
+          }
+        },
+        "expiresAt": {
+          ".validate": "newData.isNumber() && newData > now"
+        }
+      }
+    },
+    
+    "waiterCalls": {
+      ".indexOn": ["handled", "timestamp"],
+      "$callId": {
+        ".validate": "newData.hasChildren(['tableNumber', 'request', 'timestamp'])"
+      }
+    },
+    
+    "menuItems": {
+      ".read": true,
+      "$itemId": {
+        ".write": "auth != null"
+      }
+    }
+  }
+}

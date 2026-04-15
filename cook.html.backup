@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cook Portal - Kitchen Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .cook-content {
+            padding: 1.5rem;
+            padding-top: 5rem;
+            overflow-y: auto;
+            max-height: 100vh;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.3) transparent;
+        }
+        
+        .cook-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .cook-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .cook-content::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+        
+        .cook-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.5);
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .order-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .table-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .order-time {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+        }
+        
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        
+        .kitchen-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .kitchen-item.cooking {
+            background: rgba(255, 193, 7, 0.15);
+            border-color: rgba(255, 193, 7, 0.3);
+        }
+        
+        .kitchen-item.ready {
+            background: rgba(76, 175, 80, 0.15);
+            border-color: rgba(76, 175, 80, 0.3);
+        }
+        
+        .kitchen-item.removed {
+            background: rgba(244, 67, 54, 0.15);
+            border-color: rgba(244, 67, 54, 0.3);
+            opacity: 0.6;
+        }
+        
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 500;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        
+        .item-qty {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.8rem;
+        }
+        
+        .item-status {
+            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.3rem;
+            display: inline-block;
+            width: fit-content;
+        }
+        
+        .item-status.pending {
+            background: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        .item-status.cooking {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .item-status.ready {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+        }
+        
+        .item-status.removed {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+        
+        .item-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .control-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+        
+        .control-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .tick-btn {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .tick-btn:hover:not(:disabled) {
+            background: rgba(76, 175, 80, 0.3);
+        }
+        
+        .cross-btn {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .cross-btn:hover:not(:disabled) {
+            background: rgba(244, 67, 54, 0.3);
+        }
+        
+        .done-item-btn {
+            background: linear-gradient(135deg, #00c853 0%, #00e676 100%);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .done-item-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+        }
+        
+        .status-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-badge.ready {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .status-badge.removed {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .done-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+        }
+        
+        .done-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stats-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+        
+        .stat-pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .stat-pill.pending { border-left: 3px solid #ff9800; }
+        .stat-pill.cooking { border-left: 3px solid #ffc107; }
+        .stat-pill.ready { border-left: 3px solid #4caf50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="background">
+            <div class="floating-element element-1"></div>
+            <div class="floating-element element-2"></div>
+            <div class="floating-element element-3"></div>
+        </div>
+        
+        <div class="content cook-content">
+            <button class="back-btn" onclick="window.location.href='staff-login.html'">
+                <span>←</span> Logout
+            </button>
+            
+            <div class="header">
+                <div class="logo-icon">👨‍🍳</div>
+                <h1 class="restaurant-name">Cook Portal</h1>
+                <p class="tagline">Kitchen Orders</p>
+                <p id="connectionStatus" style="font-size: 0.75rem; color: #00ff88; margin-top: 0.5rem;">🟢 Connected</p>
+            </div>
+            
+            <!-- Stats -->
+            <div class="stats-bar">
+                <div class="stat-pill pending">⏳ Pending: <span id="pendingCount">0</span></div>
+                <div class="stat-pill cooking">🍳 Cooking: <span id="cookingCount">0</span></div>
+                <div class="stat-pill ready">✅ Ready: <span id="readyCount">0</span></div>
+            </div>
+            
+            <button onclick="location.reload()" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; margin-bottom: 1rem; font-size: 0.85rem;">🔄 Refresh</button>
+            
+            <!-- Orders List -->
+            <div id="ordersList">
+                <div class="empty-state">
+                    <div class="empty-icon">🍽️</div>
+                    <p>No orders yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAopdBP1iK8oo9Cf3kOlGExQdf-vKJIGXI",
+            authDomain: "cafe-cdb7c.firebaseapp.com",
+            databaseURL: "https://cafe-cdb7c-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cafe-cdb7c",
+            storageBucket: "cafe-cdb7c.firebasestorage.app",
+            messagingSenderId: "841540384612",
+            appId: "1:841540384612:web:e74574ea439c3796886c71"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        const ordersRef = db.ref('orders');
+        
+        console.log('Cook portal connected to Firebase');
+        
+        // Track previous order count for sound notification
+        let previousOrderCount = 0;
+        
+        // Check connection
+        const connectedRef = db.ref('.info/connected');
+        connectedRef.on('value', (snap) => {
+            const statusEl = document.getElementById('connectionStatus');
+            if (snap.val() === true) {
+                console.log('Connected to Firebase');
+                if (statusEl) statusEl.innerHTML = '🟢 Connected';
+            } else {
+                console.log('Not connected to Firebase');
+                if (statusEl) statusEl.innerHTML = '🔴 Disconnected';
+            }
+        });
+        
+        // Listen to orders
+        ordersRef.on('value', (snapshot) => {
+            console.log('Orders data received:', snapshot.val());
+            const orders = snapshot.val();
+            const ordersList = document.getElementById('ordersList');
+            
+            if (!orders) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🍽️</div>
+                        <p>No orders yet</p>
+                    </div>
+                `;
+                updateStats(0, 0, 0);
+                return;
+            }
+            
+            let html = '';
+            let pending = 0, cooking = 0, ready = 0;
+            let totalItems = 0;
+            
+            // Sort orders by timestamp (newest first)
+            const sortedOrders = Object.entries(orders)
+                .sort((a, b) => (b[1].timestamp || 0) - (a[1].timestamp || 0));
+            
+            sortedOrders.forEach(([orderId, order]) => {
+                // Handle both old format (string) and new format (array)
+                let items = order.items;
+                if (typeof items === 'string') {
+                    // Old format - convert string to array format
+                    items = items.split(', ').map((itemStr, idx) => {
+                        const match = itemStr.match(/(\d+)x\s+(.+)/);
+                        return {
+                            id: orderId + '_' + idx,
+                            name: match ? match[2] : itemStr,
+                            qty: match ? parseInt(match[1]) : 1,
+                            price: 0,
+                            status: 'pending',
+                            tableNumber: order.tableNumber,
+                            orderId: orderId,
+                            timestamp: order.timestamp
+                        };
+                    });
+                    // Update the order with proper items array
+                    order.items = items;
+                }
+                
+                if (!Array.isArray(items) || items.length === 0) return;
+                
+                // Count items by status
+                items.forEach(item => {
+                    if (item.status === 'pending') pending++;
+                    else if (item.status === 'cooking') cooking++;
+                    else if (item.status === 'ready') ready++;
+                    totalItems++;
+                });
+                
+                html += renderOrderCard(orderId, order);
+            });
+            
+            // Play sound if new orders arrived
+            if (totalItems > previousOrderCount && previousOrderCount > 0) {
+                playOrderSound();
+            }
+            previousOrderCount = totalItems;
+            
+            ordersList.innerHTML = html || `
+                <div class="empty-state">
+                    <div class="empty-icon">🍽️</div>
+                    <p>No active orders</p>
+                </div>
+            `;
+            
+            updateStats(pending, cooking, ready);
+        });
+        
+        function renderOrderCard(orderId, order) {
+            const time = new Date(order.timestamp).toLocaleTimeString();
+            
+            // Ensure items is an array
+            let items = order.items;
+            if (typeof items === 'string') {
+                items = items.split(', ').map((itemStr, idx) => ({
+                    id: orderId + '_' + idx,
+                    name: itemStr.replace(/^\d+x\s*/, ''),
+                    qty: parseInt(itemStr.match(/^(\d+)x/)?.[1] || 1),
+                    status: 'pending',
+                    tableNumber: order.tableNumber
+                }));
+            }
+            
+            let itemsHtml = '';
+            items.forEach((item, index) => {
+                const itemClass = item.status === 'removed' ? 'removed' : item.status;
+                const statusText = item.status === 'removed' ? 'Removed' : 
+                                  item.status === 'pending' ? 'Pending' :
+                                  item.status === 'cooking' ? 'Cooking' : 'Ready';
+                
+                // Determine which buttons to show based on status
+                let controlsHtml = '';
+                if (item.status === 'pending') {
+                    // Show tick and cross
+                    controlsHtml = `
+                        <button class="control-btn tick-btn" 
+                                onclick="acceptItem('${orderId}', ${index})" 
+                                title="Accept/Start Cooking">
+                            ✓
+                        </button>
+                        <button class="control-btn cross-btn" 
+                                onclick="removeItem('${orderId}', ${index})" 
+                                title="Remove from order">
+                            ✗
+                        </button>
+                    `;
+                } else if (item.status === 'cooking') {
+                    // Show Done button (replaces tick/cross)
+                    controlsHtml = `
+                        <button class="control-btn done-item-btn" 
+                                onclick="markItemDone('${orderId}', ${index})" 
+                                title="Mark as Done">
+                            ✓ Done
+                        </button>
+                    `;
+                } else if (item.status === 'ready') {
+                    // Show ready status
+                    controlsHtml = `<span class="status-badge ready">✓ Ready</span>`;
+                } else if (item.status === 'removed') {
+                    // Show removed status
+                    controlsHtml = `<span class="status-badge removed">✗ Removed</span>`;
+                }
+                
+                itemsHtml += `
+                    <div class="kitchen-item ${itemClass}" data-order="${orderId}" data-item="${index}">
+                        <div class="item-info">
+                            <span class="item-name">${item.name}</span>
+                            <span class="item-qty">Qty: ${item.qty}</span>
+                            <span class="item-status ${item.status}">${statusText}</span>
+                        </div>
+                        <div class="item-controls">
+                            ${controlsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            return `
+                <div class="order-card" id="order-${orderId}">
+                    <div class="order-header">
+                        <span class="table-badge">Table ${order.tableNumber}</span>
+                        <span class="order-time">${time}</span>
+                    </div>
+                    <div class="items-list">
+                        ${itemsHtml}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function updateStats(pending, cooking, ready) {
+            document.getElementById('pendingCount').textContent = pending;
+            document.getElementById('cookingCount').textContent = cooking;
+            document.getElementById('readyCount').textContent = ready;
+        }
+        
+        // Accept item (tick) - moves from pending to cooking
+        function acceptItem(orderId, itemIndex) {
+            const orderRef = db.ref('orders/' + orderId);
+            orderRef.once('value').then((snapshot) => {
+                const order = snapshot.val();
+                if (!order || !order.items) return;
+                
+                // Convert to array if string
+                if (typeof order.items === 'string') {
+                    order.items = order.items.split(', ').map((itemStr, idx) => ({
+                        id: orderId + '_' + idx,
+                        name: itemStr.replace(/^\d+x\s*/, ''),
+                        qty: parseInt(itemStr.match(/^(\d+)x/)?.[1] || 1),
+                        status: 'pending',
+                        tableNumber: order.tableNumber
+                    }));
+                }
+                
+                if (order.items[itemIndex]) {
+                    order.items[itemIndex].status = 'cooking';
+                    orderRef.set(order);
+                }
+            });
+        }
+        
+        // Mark item as done - notifies waiter
+        function markItemDone(orderId, itemIndex) {
+            const orderRef = db.ref('orders/' + orderId);
+            const notificationRef = db.ref('notifications/' + Date.now());
+            
+            orderRef.once('value').then((snapshot) => {
+                const order = snapshot.val();
+                if (!order || !order.items) return;
+                
+                // Convert to array if string
+                if (typeof order.items === 'string') {
+                    order.items = order.items.split(', ').map((itemStr, idx) => ({
+                        id: orderId + '_' + idx,
+                        name: itemStr.replace(/^\d+x\s*/, ''),
+                        qty: parseInt(itemStr.match(/^(\d+)x/)?.[1] || 1),
+                        status: 'pending',
+                        tableNumber: order.tableNumber
+                    }));
+                }
+                
+                if (order.items[itemIndex]) {
+                    const item = order.items[itemIndex];
+                    const tableNum = order.tableNumber;
+                    
+                    // Mark as ready
+                    order.items[itemIndex].status = 'ready';
+                    orderRef.set(order).then(() => {
+                        // Send notification to waiter
+                        notificationRef.set({
+                            type: 'item_ready',
+                            tableNumber: tableNum,
+                            itemName: item.name,
+                            qty: item.qty,
+                            message: `Table ${tableNum}: ${item.qty}x ${item.name} is ready!`,
+                            timestamp: Date.now(),
+                            read: false
+                        });
+                        
+                        showNotification(`✅ Notified waiter: ${item.name} ready`);
+                    });
+                }
+            });
+        }
+        
+        // Remove item (cross) - removes from order and billing
+        function removeItem(orderId, itemIndex) {
+            const orderRef = db.ref('orders/' + orderId);
+            orderRef.once('value').then((snapshot) => {
+                const order = snapshot.val();
+                if (!order || !order.items) return;
+                
+                // Convert to array if string
+                if (typeof order.items === 'string') {
+                    order.items = order.items.split(', ').map((itemStr, idx) => ({
+                        id: orderId + '_' + idx,
+                        name: itemStr.replace(/^\d+x\s*/, ''),
+                        qty: parseInt(itemStr.match(/^(\d+)x/)?.[1] || 1),
+                        status: 'pending',
+                        tableNumber: order.tableNumber
+                    }));
+                }
+                
+                if (order.items[itemIndex]) {
+                    const itemName = order.items[itemIndex].name;
+                    const tableNum = order.tableNumber;
+                    
+                    // Mark as removed
+                    order.items[itemIndex].status = 'removed';
+                    orderRef.set(order).then(() => {
+                        // Also remove from table's billing
+                        removeFromTableBilling(tableNum, itemName);
+                    });
+                }
+            });
+        }
+        
+        // Remove item from table billing
+        function removeFromTableBilling(tableNum, itemName) {
+            const tableRef = db.ref('tables/table' + tableNum);
+            tableRef.once('value').then((snapshot) => {
+                const tableData = snapshot.val();
+                if (tableData && tableData.items) {
+                    // Find and remove the item
+                    tableData.items = tableData.items.filter(item => item.name !== itemName);
+                    tableRef.set(tableData);
+                }
+            });
+        }
+        
+        // Mark order as done - notify waiter
+        function markOrderDone(orderId, tableNumber) {
+            const orderRef = db.ref('orders/' + orderId);
+            const notificationRef = db.ref('notifications/' + Date.now());
+            
+            orderRef.once('value').then((snapshot) => {
+                const order = snapshot.val();
+                if (!order || !order.items) return;
+                
+                // Convert to array if string
+                let items = order.items;
+                if (typeof items === 'string') {
+                    items = items.split(', ').map((itemStr, idx) => ({
+                        name: itemStr.replace(/^\d+x\s*/, ''),
+                        qty: parseInt(itemStr.match(/^(\d+)x/)?.[1] || 1),
+                        status: 'pending'
+                    }));
+                }
+                
+                // Get ready items
+                const readyItems = items.filter(i => i.status === 'ready');
+                const itemNames = readyItems.map(i => i.qty + 'x ' + i.name).join(', ');
+                
+                // Send notification to waiter
+                notificationRef.set({
+                    type: 'order_ready',
+                    tableNumber: tableNumber,
+                    items: itemNames,
+                    message: `Table ${tableNumber} order ready: ${itemNames}`,
+                    timestamp: Date.now(),
+                    read: false
+                }).then(() => {
+                    // Remove from orders
+                    orderRef.remove();
+                    showNotification(`✅ Notified waiter for Table ${tableNumber}`);
+                });
+            });
+        }
+        
+        function showNotification(message) {
+            const div = document.createElement('div');
+            div.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(76, 175, 80, 0.9);
+                color: #fff;
+                padding: 1rem 1.5rem;
+                border-radius: 12px;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+            `;
+            div.textContent = message;
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+        
+        // Play sound when new order arrives
+        function playOrderSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                
+                const ctx = new AudioContext();
+                
+                // Kitchen bell sound pattern: Ding-Ding-Ding
+                [0, 200, 400].forEach((delay, i) => {
+                    setTimeout(() => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.frequency.value = 1200; // Higher pitch for kitchen bell
+                        osc.type = 'sine';
+                        
+                        gain.gain.setValueAtTime(0.4, ctx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                        
+                        osc.start(ctx.currentTime);
+                        osc.stop(ctx.currentTime + 0.3);
+                    }, delay);
+                });
+                
+                // Vibrate if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate([300, 100, 300, 100, 300]);
+                }
+                
+            } catch (e) {
+                console.log('Sound not supported');
+            }
+        }
+    </script>
+</body>
+</html>

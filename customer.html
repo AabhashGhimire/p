@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Customer Portal - Midnight Cafe</title>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Design System -->
+    <link rel="stylesheet" href="design-system.css">
+    
+    <style>
+        .customer-page {
+            min-height: 100vh;
+            background: var(--bg-primary);
+        }
+        
+        /* Header */
+        .page-header {
+            display: flex;
+            align-items: center;
+            padding: var(--space-4);
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color var(--transition-fast);
+        }
+        
+        .back-link:hover {
+            color: var(--text-primary);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            text-align: center;
+            padding: var(--space-10) var(--space-6);
+        }
+        
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-5);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .hero-icon i {
+            width: 36px;
+            height: 36px;
+            color: white;
+        }
+        
+        .hero-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+        
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        /* Action Cards */
+        .actions-container {
+            padding: 0 var(--space-5) var(--space-8);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        
+        .action-card {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            padding: var(--space-5);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+        }
+        
+        .action-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateX(4px);
+        }
+        
+        .action-card:active {
+            transform: scale(0.98);
+        }
+        
+        .action-icon {
+            width: 56px;
+            height: 56px;
+            background-color: var(--bg-surface-elevated);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .action-icon i {
+            width: 28px;
+            height: 28px;
+            color: var(--color-primary);
+        }
+        
+        .action-content {
+            flex: 1;
+        }
+        
+        .action-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-1);
+        }
+        
+        .action-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .action-arrow {
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+        
+        .action-card:hover .action-arrow {
+            color: var(--color-primary);
+            transform: translateX(4px);
+        }
+        
+        /* QR Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-overlay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+        }
+        
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-6);
+            width: 100%;
+            max-width: 360px;
+            text-align: center;
+            transform: scale(0.9) translateY(20px);
+            transition: all var(--transition-base);
+        }
+        
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: var(--space-4);
+            right: var(--space-4);
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+        
+        .modal-close:hover {
+            background-color: var(--bg-surface-elevated);
+            color: var(--text-primary);
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-5);
+        }
+        
+        .qr-container {
+            background-color: white;
+            padding: var(--space-5);
+            border-radius: var(--radius-xl);
+            margin-bottom: var(--space-5);
+            display: inline-block;
+        }
+        
+        .qr-container img {
+            width: 200px;
+            height: 200px;
+            display: block;
+        }
+        
+        .modal-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-4);
+        }
+        
+        .modal-amount {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-success);
+            margin-bottom: var(--space-5);
+        }
+        
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            top: var(--space-5);
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            padding: var(--space-3) var(--space-5);
+            display: flex;
+            align-items: center;
+            gap: var(--space-3);
+            box-shadow: var(--shadow-xl);
+            z-index: 1001;
+            transition: transform var(--transition-slow);
+        }
+        
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .toast-icon {
+            color: var(--color-success);
+        }
+        
+        .toast-message {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="customer-page">
+        <!-- Header -->
+        <header class="page-header">
+            <a href="index.html" class="back-link">
+                <i data-lucide="arrow-left" style="width: 20px; height: 20px;"></i>
+                Back
+            </a>
+        </header>
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-icon">
+                <i data-lucide="user"></i>
+            </div>
+            <h1 class="hero-title">How can we help you?</h1>
+            <p class="hero-subtitle">Choose an option below</p>
+        </section>
+        
+        <!-- Action Cards -->
+        <div class="actions-container">
+            <!-- View Menu -->
+            <a href="menu.html" class="action-card">
+                <div class="action-icon">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <div class="action-content">
+                    <h2 class="action-title">View Menu</h2>
+                    <p class="action-description">Browse our full menu and place your order</p>
+                </div>
+                <i data-lucide="chevron-right" class="action-arrow"></i>
+            </a>
+            
+            <!-- Call Waiter -->
+            <button class="action-card" onclick="handleCallWaiter()" style="width: 100%; border: none;">
+                <div class="action-icon">
+                    <i data-lucide="bell"></i>
+                </div>
+                <div class="action-content">
+                    <h2 class="action-title">Call Waiter</h2>
+                    <p class="action-description">Need assistance? We're here to help</p>
+                </div>
+                <i data-lucide="chevron-right" class="action-arrow"></i>
+            </button>
+            
+            <!-- QR Payment -->
+            <button class="action-card" onclick="showQRModal()" style="width: 100%; border: none;">
+                <div class="action-icon">
+                    <i data-lucide="qr-code"></i>
+                </div>
+                <div class="action-content">
+                    <h2 class="action-title">Quick Pay</h2>
+                    <p class="action-description">Scan QR code for instant payment</p>
+                </div>
+                <i data-lucide="chevron-right" class="action-arrow"></i>
+            </button>
+        </div>
+    </div>
+    
+    <!-- QR Modal -->
+    <div class="modal-overlay" id="qrModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideQRModal()">
+                <i data-lucide="x" style="width: 20px; height: 20px;"></i>
+            </button>
+            <h2 class="modal-title">Scan to Pay</h2>
+            <div class="qr-container">
+                <img src="https://i.ibb.co/jZ8nSz26/qr-code.jpg" alt="Payment QR Code">
+            </div>
+            <p class="modal-text">Scan with your payment app</p>
+            <div class="modal-amount">Ask staff for amount</div>
+            <button class="btn btn-secondary btn-full" onclick="hideQRModal()">Close</button>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i data-lucide="check-circle" class="toast-icon" style="width: 20px; height: 20px;"></i>
+        <span class="toast-message" id="toastMessage">Notification message</span>
+    </div>
+    
+    <!-- Firebase -->
+    <script type="module" src="firebase-config.js"></script>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // QR Modal Functions
+        function showQRModal() {
+            document.getElementById('qrModal').classList.add('active');
+        }
+        
+        function hideQRModal() {
+            document.getElementById('qrModal').classList.remove('active');
+        }
+        
+        // Close modal on backdrop click
+        document.getElementById('qrModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideQRModal();
+            }
+        });
+        
+        // Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Handle Call Waiter
+        async function handleCallWaiter() {
+            const tableNumber = prompt('Please enter your table number:');
+            if (!tableNumber) return;
+            
+            try {
+                // Use compat Firebase directly
+                const db = firebase.database();
+                const callsRef = db.ref('waiterCalls');
+                const newCallRef = callsRef.push();
+                
+                await newCallRef.set({
+                    tableNumber: tableNumber,
+                    request: 'Customer needs assistance',
+                    timestamp: Date.now(),
+                    status: 'active',
+                    handled: false
+                });
+                
+                console.log('✅ Waiter called:', newCallRef.key);
+                showToast('✅ Waiter has been notified!');
+            } catch (error) {
+                console.error('Error calling waiter:', error);
+                showToast('❌ Failed to call waiter. Please try again.');
+            }
+        }
+    </script>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.12.0/firebase-database-compat.js"></script>
+    
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyAopdBP1iK8oo9Cf3kOlGExQdf-vKJIGXI",
+            authDomain: "cafe-cdb7c.firebaseapp.com",
+            databaseURL: "https://cafe-cdb7c-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cafe-cdb7c",
+            storageBucket: "cafe-cdb7c.firebasestorage.app",
+            messagingSenderId: "841540384612",
+            appId: "1:841540384612:web:e74574ea439c3796886c71"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</body>
+</html>
